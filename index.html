@@ -1,0 +1,897 @@
+
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starejší a DJ Ľuboš Košťál | www.djstarejsi.sk</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#c9a84c;--gold-light:#e2c97e;--gold-dark:#a8872e;--black:#0a0a0a;--dark:#111;--dark2:#1a1a1a;--dark3:#222;--white:#f5f0e8;--gray:#999;--radius:8px}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.7}
+
+/* === NAV === */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,10,0.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,168,76,0.12);transition:all .3s}
+.nav-inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:72px}
+.nav-logo{display:flex;align-items:center;height:100%;flex-shrink:0}
+.nav-logo img{height:56px;width:auto;display:block;image-rendering:auto}
+.nav-links{display:flex;gap:22px;list-style:none;flex-wrap:wrap;align-items:center}
+.nav-links a{color:var(--white);text-decoration:none;font-size:12.5px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;transition:color .3s;position:relative;white-space:nowrap}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:28px;height:2px;background:var(--gold);transition:all .3s}
+
+/* === SECTIONS === */
+section{padding:100px 24px}
+.sec-inner{max-width:1100px;margin:0 auto}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,40px);color:var(--gold);text-align:center;margin-bottom:12px}
+.sec-line{width:60px;height:2px;background:var(--gold);margin:0 auto 16px}
+.sec-sub{text-align:center;color:var(--gray);font-size:15px;max-width:640px;margin:0 auto 48px;line-height:1.7}
+
+/* === HERO === */
+.hero{position:relative;width:100%;display:block;overflow:hidden;padding:0;margin-top:72px}
+.hero img{display:block;width:100%;height:auto}
+
+/* === ABOUT === */
+.about{background:var(--dark)}
+.about-intro{display:grid;grid-template-columns:380px 1fr;gap:52px;align-items:start;margin-bottom:56px}
+.about-photo{position:sticky;top:100px}
+.about-photo img{width:100%;border-radius:var(--radius);box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid rgba(201,168,76,.12)}
+.about-text h4{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);margin:32px 0 12px}
+.about-text h4:first-child{margin-top:0}
+.about-text p{font-size:15px;color:rgba(245,240,232,.85);margin-bottom:16px}
+.about-text .lead{font-family:'Playfair Display',serif;font-size:19px;font-style:italic;color:var(--gold-light);line-height:1.6;margin-bottom:24px}
+.about-text .signature{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);margin-top:32px}
+.about-stats{display:flex;gap:48px;margin-top:40px;padding-top:32px;border-top:1px solid rgba(201,168,76,.15)}
+.stat{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:38px;color:var(--gold);display:block}
+.stat-label{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--gray);margin-top:4px}
+
+/* === SERVICES === */
+.services{background:var(--black)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.svc-card{background:var(--dark2);border:1px solid rgba(201,168,76,.1);border-radius:var(--radius);padding:36px 28px;transition:all .3s;position:relative;overflow:hidden}
+.svc-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--gold);opacity:0;transition:opacity .3s}
+.svc-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 12px 40px rgba(201,168,76,.08)}
+.svc-card:hover::before{opacity:1}
+.svc-num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:rgba(201,168,76,.12);color:var(--gold);font-size:13px;font-weight:700;margin-bottom:16px}
+.svc-card h4{font-family:'Playfair Display',serif;font-size:19px;color:var(--gold);margin-bottom:8px}
+.svc-card .svc-sub{font-size:13px;color:var(--gold-light);margin-bottom:12px;font-style:italic}
+.svc-card p{font-size:14px;color:var(--gray);line-height:1.7}
+
+/* === GALLERY === */
+.gallery{background:var(--dark)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gallery-item{position:relative;overflow:hidden;border-radius:6px;cursor:pointer;aspect-ratio:9/16}
+.gallery-item img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform .5s}
+.gallery-item:hover img{transform:scale(1.06)}
+.gallery-item::after{content:'';position:absolute;inset:0;background:rgba(10,10,10,.2);opacity:0;transition:opacity .3s}
+.gallery-item:hover::after{opacity:1}
+.gallery-item.rotated-cw img{transform:rotate(90deg) scale(1.78);transform-origin:center center}
+.gallery-item.rotated-cw:hover img{transform:rotate(90deg) scale(1.88)}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.96);align-items:center;justify-content:center}
+.lightbox.active{display:flex}
+.lightbox img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:4px}
+.lightbox img.lb-rotated{transform:rotate(90deg);max-width:88vh;max-height:92vw}
+.lb-btn{position:absolute;background:none;border:none;color:var(--white);font-size:36px;cursor:pointer;transition:color .3s;padding:12px;z-index:10}
+.lb-btn:hover{color:var(--gold)}
+.lb-close{top:16px;right:24px;font-size:42px}
+.lb-prev{top:50%;left:12px;transform:translateY(-50%)}
+.lb-next{top:50%;right:12px;transform:translateY(-50%)}
+.lb-counter{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:var(--gray);font-size:14px}
+
+/* === VIDEOS === */
+.videos{background:var(--black)}
+.videos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.video-card{background:var(--dark2);border:1px solid rgba(201,168,76,.1);border-radius:var(--radius);overflow:hidden;transition:border-color .3s}
+.video-card:hover{border-color:var(--gold)}
+.video-placeholder{aspect-ratio:16/9;background:var(--dark3);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--gray);font-size:14px;cursor:pointer;transition:background .3s}
+.video-placeholder:hover{background:rgba(201,168,76,.08)}
+.video-placeholder .play-icon{width:60px;height:60px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--gold)}
+.video-card .vc-info{padding:16px}
+.video-card .vc-info h4{font-size:15px;color:var(--white);margin-bottom:4px}
+.video-card .vc-info p{font-size:13px;color:var(--gray)}
+.yt-link{display:inline-flex;align-items:center;gap:8px;margin-top:32px;color:var(--gold);text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.5px;transition:all .3s;border:1px solid var(--gold);padding:12px 28px;border-radius:var(--radius)}
+.yt-link:hover{background:var(--gold);color:var(--black)}
+
+/* === REVIEWS === */
+.reviews{background:var(--dark)}
+.reviews-slider{position:relative;overflow:hidden;max-width:820px;margin:0 auto}
+.reviews-track{display:flex;transition:transform .5s ease}
+.review-slide{min-width:100%;padding:0 16px}
+.review-card{background:var(--dark2);border:1px solid rgba(201,168,76,.1);border-radius:var(--radius);padding:40px 32px;text-align:center}
+.review-stars{color:var(--gold);font-size:18px;margin-bottom:20px;letter-spacing:4px}
+.review-text{font-size:15px;line-height:1.8;color:rgba(245,240,232,.85);font-style:italic;margin-bottom:24px;max-height:180px;overflow-y:auto}
+.review-text::-webkit-scrollbar{width:3px}
+.review-text::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:2px}
+.review-author{font-weight:600;color:var(--gold);font-size:15px}
+.review-date{font-size:12px;color:var(--gray);margin-top:4px}
+.reviews-controls{display:flex;justify-content:center;gap:14px;margin-top:28px}
+.reviews-controls button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:20px;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center}
+.reviews-controls button:hover{background:var(--gold);color:var(--black)}
+.reviews-dots{display:flex;justify-content:center;gap:6px;margin-top:18px;flex-wrap:wrap}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(201,168,76,.25);cursor:pointer;transition:all .3s}
+.dot.active{background:var(--gold);transform:scale(1.3)}
+.review-counter{text-align:center;margin-top:12px;font-size:13px;color:var(--gray)}
+
+/* === PRICING === */
+.pricing{background:var(--black)}
+.pricing-box{max-width:700px;margin:0 auto;background:var(--dark2);border:1px solid rgba(201,168,76,.15);border-radius:var(--radius);padding:48px 40px;text-align:center}
+.pricing-box h4{font-family:'Playfair Display',serif;font-size:26px;color:var(--gold);margin-bottom:20px}
+.pricing-box p{font-size:15px;color:rgba(245,240,232,.8);margin-bottom:16px}
+.pricing-perks{list-style:none;text-align:left;max-width:480px;margin:28px auto 36px;display:grid;gap:12px}
+.pricing-perks li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:rgba(245,240,232,.85)}
+.pricing-perks li::before{content:'✓';color:var(--gold);font-weight:700;min-width:18px}
+.cta-btn{display:inline-block;padding:16px 48px;background:var(--gold);color:var(--black);text-decoration:none;font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border-radius:var(--radius);transition:all .3s;border:none;cursor:pointer}
+.cta-btn:hover{background:var(--gold-light)}
+
+/* === CONTACT === */
+.contact{background:var(--dark)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px}
+.ci-block{margin-bottom:28px}
+.ci-label{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--gray);margin-bottom:6px}
+.ci-value{font-size:15px;color:var(--white)}
+.ci-value a{color:var(--gold);text-decoration:none;transition:color .3s}
+.ci-value a:hover{color:var(--gold-light)}
+.contact-form label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--gray);margin-bottom:6px;margin-top:16px}
+.contact-form label:first-child{margin-top:0}
+.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:13px 16px;background:var(--dark2);border:1px solid rgba(201,168,76,.18);border-radius:6px;color:var(--white);font-family:'Inter',sans-serif;font-size:14px;transition:border-color .3s;outline:none}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{border-color:var(--gold)}
+.contact-form textarea{height:120px;resize:vertical}
+.contact-form select option{background:var(--dark2);color:var(--white)}
+.contact-form .cta-btn{width:100%;margin-top:20px}
+
+/* === FAQ === */
+.faq{background:var(--black)}
+.faq-list{max-width:760px;margin:0 auto}
+.faq-item{border-bottom:1px solid rgba(201,168,76,.1)}
+.faq-q{width:100%;background:none;border:none;color:var(--white);font-size:15px;font-weight:500;text-align:left;padding:20px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:color .3s}
+.faq-q:hover{color:var(--gold)}
+.faq-q .arrow{color:var(--gold);font-size:20px;transition:transform .3s;min-width:20px;text-align:center}
+.faq-q.open .arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;padding:0 0}
+.faq-a.open{max-height:300px;padding:0 0 20px}
+.faq-a p{font-size:14px;color:var(--gray);line-height:1.7}
+
+/* === BLOG === */
+.blog{background:var(--dark)}
+.blog-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.blog-card{background:var(--dark2);border:1px solid rgba(201,168,76,.1);border-radius:var(--radius);overflow:hidden;transition:all .3s;text-decoration:none;display:block}
+.blog-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.blog-thumb{aspect-ratio:16/10;overflow:hidden}
+.blog-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.blog-card:hover .blog-thumb img{transform:scale(1.05)}
+.blog-body{padding:24px}
+.blog-tag{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--gold);margin-bottom:8px}
+.blog-body h4{font-size:17px;color:var(--white);margin-bottom:8px;font-family:'Playfair Display',serif}
+.blog-body p{font-size:13px;color:var(--gray);line-height:1.6;margin-bottom:16px}
+.blog-link{font-size:13px;color:var(--gold);text-decoration:none;font-weight:600;letter-spacing:.5px;transition:color .3s}
+.blog-link:hover{color:var(--gold-light)}
+
+/* === FOOTER === */
+footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:48px 24px 28px}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-bottom:32px}
+.footer-col h4{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold);margin-bottom:16px}
+.footer-col a{display:block;color:var(--gray);text-decoration:none;font-size:13px;margin-bottom:8px;transition:color .3s}
+.footer-col a:hover{color:var(--gold)}
+.footer-col p{font-size:13px;color:var(--gray);line-height:1.6}
+.footer-bottom{max-width:1100px;margin:0 auto;padding-top:20px;border-top:1px solid rgba(201,168,76,.08);text-align:center;font-size:12px;color:var(--gray)}
+.footer-bottom a{color:var(--gold);text-decoration:none}
+
+/* === RESPONSIVE === */
+@media(max-width:1024px){
+.about-intro{grid-template-columns:1fr;gap:36px}
+.about-photo{position:static;max-width:400px;margin:0 auto}
+.services-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+.contact-grid{grid-template-columns:1fr}
+.blog-grid{grid-template-columns:1fr}
+.footer-inner{grid-template-columns:1fr;gap:28px;text-align:center}
+}
+@media(max-width:768px){
+.nav-inner{height:60px;padding:0 16px}
+.nav-logo img{height:44px}
+.nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(10,10,10,.98);padding:20px 28px;gap:16px;border-bottom:1px solid rgba(201,168,76,.12)}
+.nav-links.open{display:flex}
+.hamburger{display:flex}
+.hero{margin-top:60px}
+.services-grid{grid-template-columns:1fr}
+.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.about-stats{gap:24px;flex-wrap:wrap;justify-content:center}
+.stat-num{font-size:30px}
+.pricing-box{padding:32px 20px}
+.review-card{padding:28px 18px}
+.videos-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ========== NAV ========== -->
+<nav>
+<div class="nav-inner">
+<a href="#hero" class="nav-logo"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/3gkqn7zblpzr78awoals3nee5oq4ccghx0e47e93kga2rv2himusg0bfj4dym2zc99wwl1zpncuflr3r_chat.png" alt="DJ & starejší & moderátor – Hudba · Slovo · Emócia"></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="#about">O mne</a></li>
+<li><a href="#services">Služby</a></li>
+<li><a href="#gallery">Galéria</a></li>
+<li><a href="#videos">Videá</a></li>
+<li><a href="#reviews">Referencie</a></li>
+<li><a href="#pricing">Cenník</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#blog">Blog</a></li>
+<li><a href="#contact">Kontakt</a></li>
+</ul>
+<button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</div>
+</nav>
+
+<!-- ========== 1. HERO ========== -->
+<section class="hero" id="hero">
+<img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/hfu5boqloco4r9mdtsp23lt343eag80q1dnfm7sbzw32bn6pt4lqnggr6pfpd5ukyvl2rcyddp21bq3f_chat.png" alt="DJ & Starejší & Moderátor – Keď sa sny menia na skutočnosť">
+</section>
+
+<!-- ========== 2. O MNE ========== -->
+<section class="about" id="about">
+<div class="sec-inner">
+<h3 class="sec-title">O mne</h3>
+<div class="sec-line"></div>
+<div class="about-intro">
+<div class="about-photo">
+<img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/a8ikpxc097krv7t5al6qs7hv59ib5gcxs5bgwl6nk2pbds1bnvv64kwvo2dmkmm3fskp2d46bz7wwnc1_chat.jpeg" alt="Ľuboš Košťál – profilová fotka">
+</div>
+<div class="about-text">
+<p class="lead">Keď sa má smiať, nech sa smeje. Keď sa má plakať, nech sa plače.</p>
+<p>Pretože svadba nie je len o hudbe, jedle a krásnej výzdobe. Je o emóciách, ľuďoch a okamihoch, ktoré sa už nikdy nebudú opakovať.</p>
+<p>Volám sa Ľuboš Košťál a som svadobný DJ, moderátor a starejší v jednej osobe. Už od roku 1999 vytváram atmosféru na svadbách, rodinných oslavách a firemných podujatiach.</p>
+<p>Mojím cieľom nie je len naplniť tanečný parket. Chcem, aby ste sa smiali, bavili, dojali, tancovali a predovšetkým si svoj deň užili bez starostí. Aby ste nemuseli myslieť na to, čo bude nasledovať, kto má čo robiť a či všetko prebieha podľa plánu.</p>
+<p><strong>Vy si užívajte svoj deň. O hudbu, program, tradície a atmosféru sa postarám ja.</strong></p>
+
+<h4>Od prvých diskoték až po stovky svadobných príbehov</h4>
+<p>Moja cesta za mixážnym pultom sa začala v roku 1999. Ako šestnásťročný som začínal ako bežný DJ na diskotékach a oslavách. Už o dva roky neskôr som odohral svoju prvú svadbu, kde som si prvýkrát vyskúšal aj moderovanie svadobného programu.</p>
+<p>Popri hraní som krátky čas pôsobil aj ako moderátor v rádiu. Postupne som sa však čoraz viac zameriaval na svadby, rodinné oslavy a firemné akcie. Zistil som totiž, že ma baví nielen vyberať správnu hudbu, ale aj komunikovať s ľuďmi, prepájať ich, vytvárať atmosféru a viesť celý program.</p>
+<p>Roky skúseností ma naučili, že každá akcia je iná. Každí hostia sú iní, každá rodina má svoje zvyky a každý pár má vlastnú predstavu o svojom veľkom dni. A práve v tom vidím krásu tejto práce.</p>
+
+<h4>DJ, moderátor a starejší v jednej osobe</h4>
+<p>Počas rokov som sa na svadbách stretol s množstvom starejších. Niektorí boli výbornou inšpiráciou, pri iných som si uvedomil, ako veľmi dokáže nevhodne vedený program narušiť atmosféru svadby. Neraz som videl zbytočne zdĺhavé tradície, prestoje alebo situácie, keď jednotliví účinkujúci neboli vzájomne zosúladení.</p>
+<p>Začal som preto hľadať vlastnú cestu. Chcel som vytvoriť koncept, v ktorom bude hudba, moderovanie a úloha starejšieho fungovať ako jeden prirodzený celok. Tak vznikol môj koncept <strong>DJ a starejší v jednom</strong>.</p>
+<p>Keďže mám celý priebeh svadby vo svojich rukách, jednotlivé časti programu na seba plynulo nadväzujú. Viem, kedy je čas na hudbu, kedy na príhovor, kedy zapojiť hostí a kedy naopak nechať priestor spontánnej zábave.</p>
+<p>Pre mladomanželov to znamená jednu veľkú výhodu – nemusia koordinovať viacerých ľudí, ktorí sa často vidia prvýkrát až na svadbe. Majú jedného človeka, ktorý pozná ich predstavy, pripravuje program a dohliada na jeho priebeh.</p>
+
+<h4>Tradície s úctou, ale v modernej podobe</h4>
+<p>Mám rád svadobné tradície, ktoré majú svoj význam a dokážu vytvoriť krásne okamihy. Zároveň si myslím, že tradície by mali zodpovedať dnešnej dobe a predovšetkým ľuďom, pre ktorých sa svadba koná.</p>
+<p>Preto som si vytvoril vlastný spôsob ich vedenia. Zachovávam to pekné a hodnotné z minulosti, ale upravujem to do prirodzenej, modernej a zábavnej podoby.</p>
+<p>Odobierka, poďakovanie rodičom, svadobné privítanie, príhovory, súťaže či začepčenie. Každý z týchto okamihov má svoje miesto. Niektoré vyčaria úsmev, iné dojmú k slzám.</p>
+<p>Veľký dôraz kladiem na úctu k rodičom a rodine. Poďakovanie rodičom by nemalo byť len povinným bodom programu, ale skutočným prejavom vďaky za všetko, čo pre svoje deti urobili.</p>
+<p>Súťaže a zábavné aktivity pripravujem podľa konkrétnej svadby, mladomanželov a hostí. Nejde mi o to, aby som iba odmoderoval pripravený scenár. Chcem hostí vtiahnuť do diania, prebudiť v nich súťaživosť, rozprúdiť zábavu a vytvoriť chvíle, o ktorých sa bude rozprávať ešte dlho po svadbe.</p>
+
+<h4>Svadby bez hraníc</h4>
+<p>Počas svojej kariéry som mal možnosť viesť aj množstvo medzinárodných svadieb. Spolu s tlmočníkmi sme hľadali spôsob, ako spojiť tradície, zvyky a predstavy dvoch krajín do jedného spoločného zážitku.</p>
+<p>Organizoval a moderoval som svadby, na ktorých sa stretli mladomanželia a rodiny z Česka, Rakúska, Nemecka, Poľska, Kanady, USA, Veľkej Británie, Škótska, Južnej Kórey, Talianska, Ukrajiny či Rumunska.</p>
+<p>Každá krajina a kultúra má svoje špecifiká. Práve preto ma baví hľadať spoločnú reč a vytvárať program, v ktorom sa dobre cítia všetci hostia bez ohľadu na to, odkiaľ pochádzajú.</p>
+
+<h4>Profesionálna technika a atmosféra, ktorú aj vidieť</h4>
+<p>Kvalitná hudba je základ, ale celkový zážitok vytvára aj zvuk, svetlo a prostredie. Preto používam profesionálnu zvukovú a svetelnú techniku renomovaných výrobcov, ktorá mi umožňuje zabezpečiť kvalitný zvuk, spoľahlivosť a vizuálnu úroveň každej akcie.</p>
+<p><strong>Hazer</strong> – Jemný opar, ktorý voľným okom takmer nevidieť, ale vďaka nemu krásne vyniknú svetelné lúče. Vytvára jedinečnú atmosféru a efektné zábery na fotografiách aj videách.</p>
+<p><strong>Plazivý dym</strong> – Jeden z najkrajších efektov počas prvého tanca mladomanželov. Vytvára ilúziu tanca v oblakoch a dodáva tomuto okamihu rozprávkový nádych.</p>
+<p><strong>Ambientné LED osvetlenie</strong> – Farebné nasvietenie stien, sály a stropu dokáže úplne zmeniť charakter priestoru. Osvetlenie prispôsobujem výzdobe, farbám a celkovej atmosfére svadby.</p>
+<p><strong>Profesionálne ozvučenie</strong> – Kvalitný a čistý zvuk je nevyhnutný nielen pri tanečnej zábave, ale aj počas príhovorov, moderovania a všetkých dôležitých okamihov svadobného programu.</p>
+
+<h4>Každá svadba si zaslúži moju plnú pozornosť</h4>
+<p>Za víkend prijímam maximálne jednu svadbu alebo akciu. Nie je to náhoda ani marketingový ťah. Je to moje rozhodnutie, pretože každej svadbe chcem venovať maximum času, energie a pozornosti.</p>
+<p>Moja práca sa často začína dávno pred príchodom prvých hostí a končí až po viac ako 24 hodinách. Počas celého času som pripravený reagovať na situáciu, prispôsobiť program, plniť hudobné želania a meniť priebeh podľa aktuálnej nálady hostí.</p>
+<p><strong>Hrám pre ľudí, nie iba podľa playlistu.</strong></p>
+<p>Rád púšťam hudobné želania, pretože práve hostia vytvárajú atmosféru. Každá generácia má svoje obľúbené pesničky, každý človek má svoju srdcovku a ja sa snažím nájsť správnu rovnováhu tak, aby si na svoje prišiel každý.</p>
+<p>A predovšetkým chcem, aby si mladomanželia svoj deň naozaj užili. Nemuseli sledovať hodinky, kontrolovať harmonogram, myslieť na ďalší bod programu alebo koordinovať jednotlivých dodávateľov.</p>
+<p>Od príprav až po poslednú pesničku sa snažím ako svadobný koordinátor odbremeniť ich od všetkého, čo by ich mohlo pripraviť o radosť z vlastnej svadby.</p>
+
+<h4>Pretože na pocitoch záleží najviac</h4>
+<p>Po rokoch si možno nespomeniete na každú pesničku, každý príhovor alebo každú súťaž. Ale určite si spomeniete na chvíle, pri ktorých ste sa smiali až do sĺz, na dojatie v očiach rodičov, na prvý tanec a na to, ako ste sa cítili obklopení ľuďmi, ktorých máte radi.</p>
+<p>Práve takéto okamihy chcem pomáhať vytvárať.</p>
+<p><strong>Vaša svadba, vaše predstavy, váš príbeh. Ja sa postarám o to, aby ste si ho mohli naplno užiť.</strong></p>
+<p>Budem rád, keď sa stanem súčasťou aj toho vášho.</p>
+<p class="signature">Ľuboš Košťál<br><span style="font-size:14px;color:var(--gray);font-family:Inter,sans-serif;font-style:normal">Svadobný DJ · Moderátor · Starejší</span></p>
+
+<div class="about-stats">
+<div class="stat"><span class="stat-num">25+</span><span class="stat-label">Rokov skúseností</span></div>
+<div class="stat"><span class="stat-num">500+</span><span class="stat-label">Akcií</span></div>
+<div class="stat"><span class="stat-num">12+</span><span class="stat-label">Krajín</span></div>
+<div class="stat"><span class="stat-num">100%</span><span class="stat-label">Spokojnosť</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ========== 3. SLUŽBY ========== -->
+<section class="services" id="services">
+<div class="sec-inner">
+<h3 class="sec-title">Služby ktoré ponúkam</h3>
+<div class="sec-line"></div>
+<p class="sec-sub">Vyberte si jeden z balíkov služieb, ktorý najlepšie zodpovedá vašim predstavám o dokonalom dni.</p>
+<div class="services-grid">
+<div class="svc-card">
+<span class="svc-num">1</span>
+<h4>🎤 Svadobný starejší a DJ</h4>
+<p class="svc-sub">Tradície, moderovanie, svadobná koordinácia a hudba v jednej osobe.</p>
+<p>Postarám sa o celý svadobný program – od odobierky, príhovorov a súťaží až po čepčenie. Ako DJ zabezpečím hudobnú produkciu od prvého tanca až po posledné tanečné kolo. Zároveň pôsobím ako váš svadobný koordinátor, ktorý dohliada na plynulý priebeh celého dňa.</p>
+</div>
+<div class="svc-card">
+<span class="svc-num">2</span>
+<h4>🎉 Rodinné oslavy</h4>
+<p class="svc-sub">Hudba, moderovanie a zábavný program pre všetky generácie.</p>
+<p>Narodeniny, jubileá a výročia s profesionálnym DJ-om, prirodzeným moderovaním a zábavným programom, ktorý zapojí hostí a vytvorí skvelú atmosféru.</p>
+</div>
+<div class="svc-card">
+<span class="svc-num">3</span>
+<h4>🎙️ Starejší a moderátor</h4>
+<p class="svc-sub">Kompletný program aj bez vlastnej DJ produkcie.</p>
+<p>Máte vlastného DJ-a alebo kapelu? Postarám sa o odobierku, príhovory, svadobné tradície, súťaže, čepčenie a plynulý priebeh celého programu.</p>
+</div>
+<div class="svc-card">
+<span class="svc-num">4</span>
+<h4>🎧 DJ produkcia</h4>
+<p class="svc-sub">Hudba a atmosféra podľa vašich predstáv.</p>
+<p>Samostatná DJ produkcia na svadby, rodinné oslavy, firemné párty aj súkromné Oldies párty. Hudobný výber prispôsobujem hosťom, atmosfére a priebehu večera.</p>
+</div>
+<div class="svc-card">
+<span class="svc-num">5</span>
+<h4>💡 Ambientné osvetlenie sály</h4>
+<p class="svc-sub">Farebné nasvietenie, ktoré premení každý priestor.</p>
+<p>Profesionálne LED osvetlenie stien, stropu a sály prispôsobené výzdobe a farbám vašej svadby. Ambientné svetlo dokáže úplne zmeniť charakter priestoru a vytvoriť nezabudnuteľnú atmosféru.</p>
+</div>
+<div class="svc-card">
+<span class="svc-num">6</span>
+<h4>☁️ Plazivý dym</h4>
+<p class="svc-sub">Rozprávkový efekt na prvý tanec alebo svadobnú tortu.</p>
+<p>Jeden z najkrajších svadobných efektov. Plazivý dym vytvára ilúziu tanca v oblakoch a dodáva prvému tancu alebo krájaniu torty rozprávkový nádych. Efektné zábery zaručené.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ========== 4. GALÉRIA ========== -->
+<section class="gallery" id="gallery">
+<div class="sec-inner">
+<h3 class="sec-title">Galéria</h3>
+<div class="sec-line"></div>
+<div class="gallery-grid" id="galleryGrid">
+<div class="gallery-item" onclick="openLB(0)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/smjdblq0wrvrduqfqot0jirejwllacq76a3qiobaqvuw32bc73vxq092nnxcwpdq759timtaxx92mdqb_chat.jpg" alt="Svadba" loading="lazy"></div>
+<div class="gallery-item" onclick="openLB(1)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/0d69ufa92atxsggk1xvi5ligqqb1qssvqu5jzngazcjkdedlalei0bxopg0rngjtcvsymf7k1x3j693g_chat.jpg" alt="Svadba" loading="lazy"></div>
+<div class="gallery-item" onclick="openLB(2)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/uogd693kk3lb1h9tg6imchb3up4y2sbifkifr2ha2ms5kr36r2kgxyoju39uk0hd17x25squulwu89ix_chat.jpg" alt="Svadba" loading="lazy"></div>
+<div class="gallery-item" onclick="openLB(3)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/x6jzgdlwho4obd1ywi5d09c26mzowx39zijqds0cm6cvef5nqhgpk1te1b559yplye3vd6ucjvam3bs5_chat.jpg" alt="DJ setup" loading="lazy"></div>
+<div class="gallery-item rotated-cw" onclick="openLB(4)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/d2vvpg2jv9ohkhzik5omyqv76ehzm0ja32538bsjxxqjx5wwdu1rpn86vbf6em7b96wmt9qhvfyfelvr_chat.jpg" alt="DJ pult – Lucka a Patrik" loading="lazy"></div>
+<div class="gallery-item" onclick="openLB(5)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/occt5vkv06fgfuh48olnsa33rskzz6339q2w7ufbnp4h7x9mrpx1ij5yrekoaeotosujjl3tqd27iob5_chat.jpg" alt="Tanečný parket" loading="lazy"></div>
+<div class="gallery-item rotated-cw" onclick="openLB(6)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/yzh02rbukergg5le189fxt5nmpv962xnwp02ktan1u27ppfjppvg9qc96w1qizy8aazz1tqgnra5k3wu_chat.jpg" alt="DJ pult – Mária a Tomáš" loading="lazy"></div>
+<div class="gallery-item" onclick="openLB(7)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/7r4x6i3ftc973tr8hi2wa0ffu4rsieeq7hnq2he03aknrnl1420cz749e0mdei01ttq42ivvsz7nqkci_chat.jpg" alt="Moderovanie" loading="lazy"></div>
+<div class="gallery-item" onclick="openLB(8)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/92mc7sbqmbucdywq15cgyevi7599zr0lsu4cys9pg0egj9u719srg8e79tnt913d89og8hz2yo50nhuf_chat.jpg" alt="Starejší" loading="lazy"></div>
+<div class="gallery-item" onclick="openLB(9)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/1dcwqp6c4m7cixc1jh5g0fn70reyixg63j9w0h9d3afmmlpnmjplo877sdpds7hutq4l1dd4jl88anq4_chat.jpg" alt="Tradície" loading="lazy"></div>
+<div class="gallery-item" onclick="openLB(10)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/69seca68rb6i3wny8ujf8gzrhizpj5wokhutzjl3aotpnewx2nxncowaziauogft2r2gtasmro05auiy_chat.jpg" alt="Tradície" loading="lazy"></div>
+<div class="gallery-item" onclick="openLB(11)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/2d5wo1j1nnmmst8nb2nassg22ifbygxuzfbhaicyfg6t6ou3nu6xwmnhx2nvgai5hrio3rbsxrqs4vhw_chat.jpg" alt="S novomanželmi" loading="lazy"></div>
+<div class="gallery-item" onclick="openLB(12)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/aawn62z1w0234ythz8qyqcguytsd8bp1uwp3ov6rvz9gwwkcbph4tvc50v06xhgb43md30xfs0lnd3tp_chat.jpg" alt="Odobierka" loading="lazy"></div>
+</div>
+</div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+<button class="lb-btn lb-close" onclick="closeLB()" title="Zavrieť (Esc)">✕</button>
+<button class="lb-btn lb-prev" onclick="navLB(-1)" title="Predchádzajúca">&#8249;</button>
+<img id="lbImg" src="" alt="Galéria">
+<button class="lb-btn lb-next" onclick="navLB(1)" title="Nasledujúca">&#8250;</button>
+<div class="lb-counter" id="lbCounter"></div>
+</div>
+
+<!-- ========== 5. VIDEÁ ========== -->
+<section class="videos" id="videos">
+<div class="sec-inner">
+<h3 class="sec-title">Videá</h3>
+<div class="sec-line"></div>
+<p class="sec-sub">Pozrite si ukážky z mojich svadieb a akcií na YouTube kanáli.</p>
+<div class="videos-grid">
+<div class="video-card">
+<div class="video-placeholder" onclick="window.open('https://www.youtube.com/@djstarejsi','_blank')">
+<div class="play-icon">▶</div>
+<span>Prehrať video</span>
+</div>
+<div class="vc-info"><h4>Svadobné momenty</h4><p>Ukážky z najkrajších svadobných dní</p></div>
+</div>
+<div class="video-card">
+<div class="video-placeholder" onclick="window.open('https://www.youtube.com/@djstarejsi','_blank')">
+<div class="play-icon">▶</div>
+<span>Prehrať video</span>
+</div>
+<div class="vc-info"><h4>Tradície a čepčenie</h4><p>Slovenské svadobné tradície v modernom podaní</p></div>
+</div>
+<div class="video-card">
+<div class="video-placeholder" onclick="window.open('https://www.youtube.com/@djstarejsi','_blank')">
+<div class="play-icon">▶</div>
+<span>Prehrať video</span>
+</div>
+<div class="vc-info"><h4>Atmosféra a efekty</h4><p>Osvetlenie, dym a prvý tanec</p></div>
+</div>
+</div>
+<div style="text-align:center;margin-top:36px">
+<a href="https://www.youtube.com/@djstarejsi" target="_blank" class="yt-link">▶ Zobraziť všetky videá na YouTube</a>
+</div>
+</div>
+</section>
+
+<!-- ========== 6. REFERENCIE ========== -->
+<section class="reviews" id="reviews">
+<div class="sec-inner">
+<h3 class="sec-title">Referencie</h3>
+<div class="sec-line"></div>
+<p class="sec-sub">Čo hovoria páry, ktorým som pomohol vytvoriť ich najkrajší deň.</p>
+<div class="reviews-slider">
+<div class="reviews-track" id="reviewsTrack">
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Obrovská vďaka Ľubošovi za to, že na našej svadbe pôsobil ako moderátor aj DJ! Hravo zvládol našu trochu netradičnú, dvojjazyčnú slovensko-kanadskú svadbu a hostí sprevádzal obradom, večerou i samotnou oslavou s rozvahou, humorom a veľkou charizmou. Počas celého večera šikovne prepojil tradíciu s modernými prvkami. Atmosféra bola po celý čas veselá a plná života.</div>
+<div class="review-author">Christa a Martin Holickovci</div>
+<div class="review-date">Vancouver, Kanada · August 2025</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Prvé stretnutie s Ľubošom bolo na svadbe kde sme boli ako hostia a už vtedy nám bolo jasné že na našu svadbu si nevieme predstaviť iného starejšieho + DJa než Ľuboša. Bol pre nás neskutočnou oporou už od 1. stretnutia pred svadbou až do poslednej pesničky nad ránom. Ďakujeme veľmi pekne za všetko!</div>
+<div class="review-author">Dominika & Dávid</div>
+<div class="review-date">Máj 2026</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Ďakujeme krásne za skvelú organizáciu počas nášho veľkého dňa. Od odobierky až po poslednú pesničku sme si to naplno užili. Za nás určite najlepšia voľba v kombinácii Starejší + DJ. Ďakujeme!</div>
+<div class="review-author">Kristína Mikušová</div>
+<div class="review-date">Apríl 2025</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Naša januárová svadba bola vďaka nášmu úžasnému DJ-ovi a starejšiemu v jednej osobe absolútne dokonalá! Od prvého momentu nás krásne previedol celým dňom, postaral sa o skvelú atmosféru a vďaka nemu sme si mohli našu svadbu užiť bez stresu a naplno. Navyše nám pripravil úžasné hry, ktoré zabavili všetkých – od mladých až po starších. Ak hľadáte niekoho, kto dokáže spojiť skvelú organizáciu s výbornou zábavou, určite ho odporúčame všetkými desiatimi!</div>
+<div class="review-author">Martin Barta</div>
+<div class="review-date">Január 2025</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Za nás najlepší starejší. Skvelý prístup, mala som na svadbe človeka na ktorého som sa mohla sto percent spoľahnúť, mali sme prekrásne čepčenie, naozaj neokukané hry do ktorých sa s radosťou zapojili naši svadobčania, ďakujeme za prekrásnu svadobnú sviecu. Vďaka tebe išiel náš svadobný deň ako po masle.</div>
+<div class="review-author">Lenka Lacková a Emil Lacko</div>
+<div class="review-date">Október 2024</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Vďaka Lubošovi sme mali náš svadobný deň úžasný! My sme mali kombo aj DJ aj starejší v jednom. Neskutočná organizácia všetkého. Dopredu naplánované veci aj prekvapenia, ktoré nám pripravil boli neskutočné! Bola to svadba nad očakávania. Pre nás to bol naozaj doteraz najkrajší zážitok v živote plný emócií a radosti.</div>
+<div class="review-author">Janka a Stanko</div>
+<div class="review-date">Máj 2024</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Veľké ĎAKUJEME Ti chceme vysloviť za to, že si bol súčasťou nášho veľkého dňa a naša najlepšia voľba! Svoju prácu si robíš na 1000000% a hlavne s veľkým a dobrým srdcom. Neskutočné sme sa super zabavili a sme skutočne radi, že sme ťa spoznali.</div>
+<div class="review-author">Anna Veverková-Staňová</div>
+<div class="review-date">Október 2023</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Mali sme Ľuboša na svadbe ako starejšieho a môžeme len odporúčať. Komunikácia s ním bola výborná, odobierka nevesty v jeho podaní bola veľmi pekne spravená a celý management svadby bol zvládnutý na výbornú. P.S.: Polievku nám riadne osolil 😄</div>
+<div class="review-author">Michaela Mačugová</div>
+<div class="review-date">Október 2023</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Ahoj Luboš, chceli by sme Ti ešte raz poďakovať za to, že si nás sprevádzal naším najkrajším dňom. Spravil si skvelú zábavu, organizácia celého dňa bola podľa nás výborná, my sme sa nemuseli starať takmer o nič a len sme sa zabávali.</div>
+<div class="review-author">Peter & Veronika</div>
+<div class="review-date">Október 2018</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Ľubko ďakujeme ti za nádhernú svadbu, všetci hostia sa perfektne bavili. Hudba, program, čepčenie všetko na 1*. Bodaj by taká zábava bola každý týždeň. ĎAKUJEME!!!</div>
+<div class="review-author">Juraj Zemko</div>
+<div class="review-date">December 2018</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Ďakujeme Luboš za to, že si veľkou mierou prispel k tomu aby náš deň bol dokonalý. Program bol skvelý, užili sme si kopec zábavy, programu a hudby. Vďaka tebe budeme ešte dlho spomínať na tento pekný deň. Všetkým ktorí túžia po originálnej a jedinečnej svadbe vrelo odporúčam!</div>
+<div class="review-author">Tomáš a Lenka</div>
+<div class="review-date">Jún 2018</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Výborný DJ a ešte lepší starejší a super človek! Môžeme len odporúčať!! Ďakujeme za všetko.</div>
+<div class="review-author">Adriána Mažárová</div>
+<div class="review-date">Máj 2018</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Ďakujeme za perfektnú svadbu Ľubko, všetci sme sa vďaka tebe náramne zabavili. Nezabudnuteľný zážitok a najlepšia párty v našom živote!</div>
+<div class="review-author">Eduard a Eva Hartmannovci</div>
+<div class="review-date">Jún 2017</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Ľubko urobil si super zábavu, určite odporúčame všetkým, ktorí chcú mať svadobný deň perfektne zorganizovaný a zažiť úžasnú zábavu a atmosféru a mať nezabudnuteľné spomienky!</div>
+<div class="review-author">Aluška Miháliková</div>
+<div class="review-date">Október 2017</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Vďaka Ľubošovi bol náš svadobný deň nezabudnuteľný, postaral sa o slzičky ale aj o vynikajúcu zábavu a atmosféru počas celej svadby. Vrelo odporúčame!</div>
+<div class="review-author">Eva Krempová</div>
+<div class="review-date">Apríl 2017</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Vrelo odporúčam, my sme boli nadmieru spokojní. Vďaka Lubošovi bola naša svadba najlepšia, lepšiu som si ani priať nemohla. Žiadna nuda ale zábava od začiatku až do konca svadby, na profesionálnej úrovni, nič nebolo nútené ale zábavu vytváral prirodzene. Tiež ako DJ bol skvelý, nikto nemal potrebu ísť za ním aby zahral niečo iné.</div>
+<div class="review-author">Martina Mitalová</div>
+<div class="review-date">Október 2016</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Zábava, hudba aj osvetlenie — všetko v jednom. Profesionálny prístup, ochota a otvorenosť nápadom pri príprave svadby, vynikajúce prevedenie, súťaže a atmosféra.</div>
+<div class="review-author">Tomáš Vašíček</div>
+<div class="review-date">September 2016</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Maximálna spokojnosť počas celej svadby. Ľuboš vytvoril skvelú zábavu aj ako DJ aj ako starejší. Najväčšie plus bola ochota, akúkoľvek požiadavku sme mohli pokladať za vybavenú, nemuseli sme sa o nič starať. Všetko bolo prirodzené a nenútené, hostia sa skvelo bavili.</div>
+<div class="review-author">Diana Dušeková</div>
+<div class="review-date">September 2016</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Svadbu sme mali na začiatku apríla 2016 a nielen podľa nás patrila k tým najkrajším. Vrelo Luboša odporúčam všetkým snúbencom, ktorí chcú mať na svadbe veľa zábavy, smiechu, skvelej hudby vhodnej pre všetky generácie a zároveň si chcú aj oni sami svadbu užiť.</div>
+<div class="review-author">Lucia Zelei</div>
+<div class="review-date">Máj 2016</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Starejší a DJ v jednej osobe a o zábavu je postarané. Ešte raz ďakujeme, že sme ťa spoznali!</div>
+<div class="review-author">Mirko Švec</div>
+<div class="review-date">Jún 2016</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Na základe predchádzajúcej skúsenosti na svadbe mojej sestry bol Ľuboš jasná voľba aj pre našu svadbu. Všetko prebiehalo super, od prvého stretnutia až po ukončenie zábavy o 5:00 ráno. Ku všetkému pristupoval profesionálne, poradil, ale zároveň sa prispôsobil našim predstavám.</div>
+<div class="review-author">Alžbetka Bartová</div>
+<div class="review-date">Marec 2016</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Starejšieho sme vyberali podľa odporúčania a už od prvého tel. kontaktu bolo cítiť skúsenosti a profesionalitu. Od odobierky až po samotnú hostinu a program išlo všetko ako po masle. Každému môžeme len a len odporučiť!</div>
+<div class="review-author">Milan a Martina Mokrí</div>
+<div class="review-date">Apríl 2014</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Vďaka Ľubošovi môžem povedať, že to bola svadba podľa mojich predstáv. Od začiatku až po koniec. V deň "D" som sa nemusela o nič starať. Od odobierky až po odčepčenie mal všetko v rukách Ľuboš. Zábava bola super nielen podľa mňa, ale aj všetci hostia chválili.</div>
+<div class="review-author">Martina Pavlisová</div>
+<div class="review-date">September 2014</div>
+</div></div>
+
+<div class="review-slide"><div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">ĎAKUJEME ZA SUPER SVADBU, VÝBORNÝ STAREJŠÍ A DJ, SKVELÁ ZÁBAVA A BOHATÝ PROGRAM.</div>
+<div class="review-author">Lenka Bartová Kutišová</div>
+<div class="review-date">November 2015</div>
+</div></div>
+
+</div>
+</div>
+<div class="reviews-controls">
+<button onclick="slideRev(-1)">&#8249;</button>
+<button onclick="slideRev(1)">&#8250;</button>
+</div>
+<div class="reviews-dots" id="revDots"></div>
+<div class="review-counter" id="revCounter"></div>
+</div>
+</section>
+
+<!-- ========== 7. CENNÍK ========== -->
+<section class="pricing" id="pricing">
+<div class="sec-inner">
+<h3 class="sec-title">Cenník</h3>
+<div class="sec-line"></div>
+<div class="pricing-box">
+<h4>Cena individuálne podľa požiadaviek</h4>
+<p>Každá svadba a akcia je jedinečná. Cenu zostavujem individuálne na základe vašich požiadaviek, typu akcie, termínu a lokality.</p>
+<ul class="pricing-perks">
+<li>Osobné stretnutie a konzultácia pred akciou</li>
+<li>Kompletná príprava programu a scenára</li>
+<li>Profesionálna zvuková a svetelná technika</li>
+<li>Špeciálne efekty (plazivý dym, hazer, LED osvetlenie)</li>
+<li>Koordinácia priebehu celého dňa</li>
+<li>Maximálne 1 akcia za víkend – plná pozornosť pre vás</li>
+<li>Pôsobnosť: celé Slovensko, Morava a zahraničie podľa dohody</li>
+</ul>
+<a href="#contact" class="cta-btn">Nezáväzne sa opýtajte</a>
+</div>
+</div>
+</section>
+
+<!-- ========== 8. KONTAKT ========== -->
+<section class="contact" id="contact">
+<div class="sec-inner">
+<h3 class="sec-title">Kontakt</h3>
+<div class="sec-line"></div>
+<div class="contact-grid">
+<div>
+<div class="ci-block">
+<div class="ci-label">Telefón</div>
+<div class="ci-value"><a href="tel:+421915799524">+421 915 799 524</a></div>
+</div>
+<div class="ci-block">
+<div class="ci-label">E-mail</div>
+<div class="ci-value"><a href="mailto:luboskostalsk@gmail.com">luboskostalsk@gmail.com</a></div>
+</div>
+<div class="ci-block">
+<div class="ci-label">Pôsobnosť</div>
+<div class="ci-value">Celé Slovensko, Morava a zahraničie podľa dohody</div>
+</div>
+<div class="ci-block">
+<div class="ci-label">Facebook</div>
+<div class="ci-value"><a href="https://www.facebook.com/profile.php?id=100063453039827&sk=mentions" target="_blank">Starejší a DJ Ľuboš Košťál</a></div>
+</div>
+<div class="ci-block">
+<div class="ci-label">YouTube</div>
+<div class="ci-value"><a href="https://www.youtube.com/@djstarejsi" target="_blank">youtube.com/@djstarejsi</a></div>
+</div>
+<div class="ci-block">
+<div class="ci-label">Web</div>
+<div class="ci-value"><a href="https://www.djstarejsi.sk" target="_blank">www.djstarejsi.sk</a></div>
+</div>
+</div>
+<div class="contact-form">
+<label>Vaše meno</label>
+<input type="text" placeholder="Meno a priezvisko">
+<label>E-mail</label>
+<input type="email" placeholder="vas@email.sk">
+<label>Telefón</label>
+<input type="tel" placeholder="+421 ...">
+<label>Typ akcie</label>
+<select>
+<option value="">Vyberte typ akcie...</option>
+<option>Svadba – DJ + starejší</option>
+<option>Svadba – iba starejší / moderátor</option>
+<option>Svadba – iba DJ</option>
+<option>Rodinná oslava</option>
+<option>Firemná akcia</option>
+<option>Iné</option>
+</select>
+<label>Dátum akcie</label>
+<input type="date">
+<label>Miesto konania</label>
+<input type="text" placeholder="Mesto, hotel, reštaurácia...">
+<label>Vaša správa</label>
+<textarea placeholder="Napíšte mi vaše predstavy, otázky alebo čokoľvek, čo by ste chceli vedieť..."></textarea>
+<button type="button" class="cta-btn">Odoslať správu</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ========== 9. FAQ ========== -->
+<section class="faq" id="faq">
+<div class="sec-inner">
+<h3 class="sec-title">Časté otázky</h3>
+<div class="sec-line"></div>
+<div class="faq-list">
+
+<div class="faq-item">
+<button class="faq-q" onclick="toggleFaq(this)">Ako prebieha prvé stretnutie a príprava svadby?<span class="arrow">▾</span></button>
+<div class="faq-a"><p>Po prvom kontakte si dohodneme osobné stretnutie alebo videohovor, kde si prejdeme vaše predstavy, priebeh dňa, tradície, hudobné preferencie a všetky detaily. Pripravím návrh programu, ktorý spoločne doladíme. Pred svadbou sa ešte stretneme na finálnej konzultácii.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-q" onclick="toggleFaq(this)">Koľko stojí vaša služba?<span class="arrow">▾</span></button>
+<div class="faq-a"><p>Cena je individuálna a závisí od typu akcie, rozsahu služieb, termínu a lokality. Kontaktujte ma a rád vám pripravím nezáväznú cenovú ponuku na mieru.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-q" onclick="toggleFaq(this)">Pôsobíte aj mimo Slovenska?<span class="arrow">▾</span></button>
+<div class="faq-a"><p>Áno, pravidelne pôsobím na Morave a podľa dohody aj v zahraničí. Mám skúsenosti so svadbami v Česku, Rakúsku, Nemecku a ďalších krajinách.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-q" onclick="toggleFaq(this)">Zvládnete aj dvojjazyčnú svadbu?<span class="arrow">▾</span></button>
+<div class="faq-a"><p>Určite. Mám bohaté skúsenosti s medzinárodnými svadbami, kde sa stretli rodiny z rôznych krajín. Spolupracujem s tlmočníkmi a program prispôsobujem tak, aby sa dobre cítili všetci hostia.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-q" onclick="toggleFaq(this)">Aké technické vybavenie používate?<span class="arrow">▾</span></button>
+<div class="faq-a"><p>Používam profesionálnu zvukovú a svetelnú techniku renomovaných výrobcov. Súčasťou výbavy sú aj špeciálne efekty – hazer, plazivý dym, ambientné LED osvetlenie a ďalšie prvky, ktoré dotvárajú atmosféru.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-q" onclick="toggleFaq(this)">Koľko akcií robíte za víkend?<span class="arrow">▾</span></button>
+<div class="faq-a"><p>Maximálne jednu. Každej svadbe alebo akcii chcem venovať plnú pozornosť, čas a energiu. Preto si na víkend rezervujem iba jednu akciu.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-q" onclick="toggleFaq(this)">Ako ďaleko vopred si vás mám rezervovať?<span class="arrow">▾</span></button>
+<div class="faq-a"><p>Odporúčam rezerváciu čo najskôr, ideálne 6–12 mesiacov vopred, najmä pre letné termíny. Populárne dátumy sa obsadzujú rýchlo. Neváhajte ma kontaktovať a overíme dostupnosť vášho termínu.</p></div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ========== 10. BLOG ========== -->
+<section class="blog" id="blog">
+<div class="sec-inner">
+<h3 class="sec-title">Blog</h3>
+<div class="sec-line"></div>
+<p class="sec-sub">Tipy, inšpirácie a zaujímavosti zo sveta svadieb.</p>
+<div class="blog-grid">
+
+<a href="blog/ako-vybrat-dja-na-svadbu.html" class="blog-card">
+<div class="blog-thumb"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/aawn62z1w0234ythz8qyqcguytsd8bp1uwp3ov6rvz9gwwkcbph4tvc50v06xhgb43md30xfs0lnd3tp_chat.jpg" alt="Ako si vybrať DJ-a na svadbu" loading="lazy"></div>
+<div class="blog-body">
+<div class="blog-tag">Svadba</div>
+<h4>Ako si vybrať správneho DJ-a a starejšieho na svadbu</h4>
+<p>Na čo sa pýtať, čomu sa vyhnúť a prečo je osobné stretnutie dôležitejšie ako cena.</p>
+<span class="blog-link">Čítať článok →</span>
+</div>
+</a>
+
+<a href="blog/najziadanejsie-pesnicky-na-svadbu.html" class="blog-card">
+<div class="blog-thumb"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/50rqv9dxu7gnyikssf0fybddscf6d5ab7j9xyt25pqf01u9r24actwdv4m1ppneoi9w3l3cpmuy7tk5t_chat.png" alt="Najžiadanejšie pesničky na svadbu" loading="lazy"></div>
+<div class="blog-body">
+<div class="blog-tag">Hudba</div>
+<h4>Najžiadanejšie pesničky na svadbu: 40 hitov, ktoré rokmi nestrácajú svoje čaro</h4>
+<p>Môj osobný výber 40 najhranejších skladieb na slovenských svadbách — rozdelených do štyroch kategórií.</p>
+<span class="blog-link">Čítať článok →</span>
+</div>
+</a>
+
+<a href="blog/slovenske-svadobne-tradicie.html" class="blog-card">
+<div class="blog-thumb"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/1dcwqp6c4m7cixc1jh5g0fn70reyixg63j9w0h9d3afmmlpnmjplo877sdpds7hutq4l1dd4jl88anq4_chat.jpg" alt="Slovenské svadobné tradície" loading="lazy"></div>
+<div class="blog-body">
+<div class="blog-tag">Tradície</div>
+<h4>Slovenské svadobné tradície – čo zachovať a čo zmeniť</h4>
+<p>Odobierka, čepčenie, polievka. Ktoré tradície majú zmysel aj dnes a ako ich podať moderne a s citom.</p>
+<span class="blog-link">Čítať článok →</span>
+</div>
+</a>
+
+<a href="blog/nasvietenie-saly-atmosfera-svadby.html" class="blog-card">
+<div class="blog-thumb"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/0onmo82ykn251o6lj8qo9zdramgr4qm7gavyko5lkvsg0qz7fyze7kbvm0fhsuctg5t4fcay90b2md20_chat.jpg" alt="Nasvietenie sály" loading="lazy"></div>
+<div class="blog-body">
+<div class="blog-tag">Technika</div>
+<h4>Nasvietenie sály – ako svetlo mení atmosféru svadby</h4>
+<p>Prečo je ambientné osvetlenie rovnako dôležité ako výzdoba. Ukážky efektov a tipy na spoluprácu s DJ-om.</p>
+<span class="blog-link">Čítať článok →</span>
+</div>
+</a>
+
+</div>
+</div>
+</section>
+
+<!-- ========== 11. FOOTER ========== -->
+<footer>
+<div class="footer-inner">
+<div class="footer-col">
+<h4>Navigácia</h4>
+<a href="#about">O mne</a>
+<a href="#services">Služby</a>
+<a href="#gallery">Galéria</a>
+<a href="#videos">Videá</a>
+<a href="#reviews">Referencie</a>
+<a href="#pricing">Cenník</a>
+<a href="#faq">FAQ</a>
+<a href="#blog">Blog</a>
+<a href="#contact">Kontakt</a>
+</div>
+<div class="footer-col">
+<h4>Kontakt</h4>
+<p>
+<a href="tel:+421915799524" style="color:var(--gray)">+421 915 799 524</a><br>
+<a href="mailto:luboskostalsk@gmail.com" style="color:var(--gray)">luboskostalsk@gmail.com</a><br><br>
+Celé Slovensko, Morava<br>a zahraničie podľa dohody
+</p>
+</div>
+<div class="footer-col">
+<h4>Sledujte ma</h4>
+<a href="https://www.facebook.com/profile.php?id=100063453039827&sk=mentions" target="_blank">Facebook</a>
+<a href="https://www.youtube.com/@djstarejsi" target="_blank">YouTube</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 Starejší a DJ Ľuboš Košťál · <a href="https://www.djstarejsi.sk">www.djstarejsi.sk</a> · Hudba · Slovo · Emócia</p>
+</div>
+</footer>
+
+<script>
+// HAMBURGER
+const hamburger=document.getElementById('hamburger');
+const navLinks=document.getElementById('navLinks');
+hamburger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+// LIGHTBOX
+const gImgs=[
+{src:"https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/smjdblq0wrvrduqfqot0jirejwllacq76a3qiobaqvuw32bc73vxq092nnxcwpdq759timtaxx92mdqb_chat.jpg",rot:false},
+{src:"https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/0d69ufa92atxsggk1xvi5ligqqb1qssvqu5jzngazcjkdedlalei0bxopg0rngjtcvsymf7k1x3j693g_chat.jpg",rot:false},
+{src:"https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/uogd693kk3lb1h9tg6imchb3up4y2sbifkifr2ha2ms5kr36r2kgxyoju39uk0hd17x25squulwu89ix_chat.jpg",rot:false},
+{src:"https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/x6jzgdlwho4obd1ywi5d09c26mzowx39zijqds0cm6cvef5nqhgpk1te1b559yplye3vd6ucjvam3bs5_chat.jpg",rot:false},
+{src:"https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/d2vvpg2jv9ohkhzik5omyqv76ehzm0ja32538bsjxxqjx5wwdu1rpn86vbf6em7b96wmt9qhvfyfelvr_chat.jpg",rot:true},
+{src:"https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/occt5vkv06fgfuh48olnsa33rskzz6339q2w7ufbnp4h7x9mrpx1ij5yrekoaeotosujjl3tqd27iob5_chat.jpg",rot:false},
+{src:"https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/yzh02rbukergg5le189fxt5nmpv962xnwp02ktan1u27ppfjppvg9qc96w1qizy8aazz1tqgnra5k3wu_chat.jpg",rot:true},
+{src:"https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/7r4x6i3ftc973tr8hi2wa0ffu4rsieeq7hnq2he03aknrnl1420cz749e0mdei01ttq42ivvsz7nqkci_chat.jpg",rot:false},
+{src:"https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/92mc7sbqmbucdywq15cgyevi7599zr0lsu4cys9pg0egj9u719srg8e79tnt913d89og8hz2yo50nhuf_chat.jpg",rot:false},
+{src:"https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/1dcwqp6c4m7cixc1jh5g0fn70reyixg63j9w0h9d3afmmlpnmjplo877sdpds7hutq4l1dd4jl88anq4_chat.jpg",rot:false},
+{src:"https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/69seca68rb6i3wny8ujf8gzrhizpj5wokhutzjl3aotpnewx2nxncowaziauogft2r2gtasmro05auiy_chat.jpg",rot:false},
+{src:"https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/2d5wo1j1nnmmst8nb2nassg22ifbygxuzfbhaicyfg6t6ou3nu6xwmnhx2nvgai5hrio3rbsxrqs4vhw_chat.jpg",rot:false},
+{src:"https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/aawn62z1w0234ythz8qyqcguytsd8bp1uwp3ov6rvz9gwwkcbph4tvc50v06xhgb43md30xfs0lnd3tp_chat.jpg",rot:false}
+];
+let curImg=0;
+const lb=document.getElementById('lightbox');
+const lbI=document.getElementById('lbImg');
+const lbC=document.getElementById('lbCounter');
+function showLB(){
+  lbI.src=gImgs[curImg].src;
+  lbI.className=gImgs[curImg].rot?'lb-rotated':'';
+  lbC.textContent=(curImg+1)+' / '+gImgs.length;
+}
+function openLB(i){curImg=i;showLB();lb.classList.add('active');document.body.style.overflow='hidden'}
+function closeLB(){lb.classList.remove('active');document.body.style.overflow=''}
+function navLB(d){curImg=(curImg+d+gImgs.length)%gImgs.length;showLB()}
+lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('active'))return;if(e.key==='Escape')closeLB();if(e.key==='ArrowLeft')navLB(-1);if(e.key==='ArrowRight')navLB(1)});
+
+// REVIEWS SLIDER
+let curRev=0;
+const rTrack=document.getElementById('reviewsTrack');
+const rSlides=rTrack.querySelectorAll('.review-slide');
+const totalR=rSlides.length;
+const rDots=document.getElementById('revDots');
+const rCounter=document.getElementById('revCounter');
+for(let i=0;i<totalR;i++){const d=document.createElement('div');d.className='dot'+(i===0?' active':'');d.addEventListener('click',()=>goRev(i));rDots.appendChild(d)}
+function updDots(){rDots.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===curRev));rCounter.textContent=(curRev+1)+' / '+totalR}
+function goRev(i){curRev=i;rTrack.style.transform='translateX(-'+curRev*100+'%)';updDots()}
+function slideRev(d){curRev=(curRev+d+totalR)%totalR;rTrack.style.transform='translateX(-'+curRev*100+'%)';updDots()}
+updDots();
+let autoR=setInterval(()=>slideRev(1),7000);
+document.querySelector('.reviews-slider').addEventListener('mouseenter',()=>clearInterval(autoR));
+document.querySelector('.reviews-slider').addEventListener('mouseleave',()=>{autoR=setInterval(()=>slideRev(1),7000)});
+let tStartX=0;
+rTrack.addEventListener('touchstart',e=>{tStartX=e.touches[0].clientX});
+rTrack.addEventListener('touchend',e=>{const diff=tStartX-e.changedTouches[0].clientX;if(Math.abs(diff)>50)slideRev(diff>0?1:-1)});
+
+// FAQ ACCORDION
+function toggleFaq(btn){
+const a=btn.nextElementSibling;
+const isOpen=a.classList.contains('open');
+document.querySelectorAll('.faq-a').forEach(x=>x.classList.remove('open'));
+document.querySelectorAll('.faq-q').forEach(x=>x.classList.remove('open'));
+if(!isOpen){a.classList.add('open');btn.classList.add('open')}
+}
+</script>
+</body>
+</html>
