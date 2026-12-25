@@ -4,14 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Slovenské svadobné tradície — ktoré zachovať a ktoré pokojne vynechať | DJ & Starejší Ľuboš Košťál</title>
-<meta name="description" content="Prehľad slovenských svadobných tradícií – čepčenie, redový tanec, hádzanie kytice a ďalšie. Ktoré majú zmysel aj dnes a ktoré pokojne vynechajte.">
+<title>Slovenské svadobné tradície – čo zachovať a čo zmeniť | DJ & Starejší Ľuboš Košťál</title>
+<meta name="description" content="Odobierka, čepčenie, polievka. Ktoré tradície majú zmysel aj dnes a ako ich podať moderne a s citom.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{--gold:#c9a84c;--gold-light:#e2c97e;--gold-dark:#a8872e;--black:#0a0a0a;--dark:#111;--dark2:#1a1a1a;--dark3:#222;--white:#f5f0e8;--gray:#999;--radius:8px}
 html{scroll-behavior:smooth}
 body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.7}
+
 nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,10,0.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,168,76,0.12)}
 .nav-inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:72px}
 .nav-logo{display:flex;align-items:center;height:100%;flex-shrink:0;text-decoration:none}
@@ -24,50 +25,37 @@ nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,10,0.
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
 .hamburger span{width:28px;height:2px;background:var(--gold);transition:all .3s}
 
-.hero{
-  margin-top:72px;
-  position:relative;
-  width:100%;
-  min-height:420px;
-  height:clamp(400px, 50vw, 650px);
-  background-image:url('https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/8t78py4t35vkz2tnv20mnmpq0f99yuhrcszhw8qtco3v6wgde6zrg62eey5jw1v62kxahw439b6j2x7k_chat.jpg');
-  background-size:cover;
-  background-position:center top;
-  background-repeat:no-repeat;
-}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,var(--black) 0%,rgba(10,10,10,.45) 40%,rgba(10,10,10,.15) 100%);display:flex;align-items:flex-end;padding:40px 28px 48px}
-.hero-text{max-width:860px;margin:0 auto;width:100%}
-.hero-tag{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:12px}
-.hero-text h1{font-family:'Playfair Display',serif;font-size:clamp(26px,4.5vw,46px);color:var(--white);line-height:1.2;margin-bottom:12px}
-.hero-meta{font-size:13px;color:var(--gray)}
-.hero-meta a{color:var(--gold);text-decoration:none}
+.blog-hero{margin-top:72px;position:relative;width:100%;height:clamp(300px,50vw,520px);overflow:hidden}
+.blog-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.blog-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.85) 0%,rgba(10,10,10,.3) 50%,rgba(10,10,10,.15) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:48px 32px}
+.blog-hero-tag{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:12px;font-weight:600}
+.blog-hero-title{font-family:'Playfair Display',serif;font-size:clamp(26px,5vw,46px);color:var(--white);max-width:800px;line-height:1.2;margin-bottom:12px}
+.blog-hero-sub{font-size:15px;color:rgba(245,240,232,.75);max-width:600px;line-height:1.6}
 
-.article{max-width:760px;margin:0 auto;padding:56px 24px 80px}
-.article p{font-size:15.5px;color:rgba(245,240,232,.88);margin-bottom:20px;line-height:1.85}
-.article p.lead{font-family:'Playfair Display',serif;font-size:19px;font-style:italic;color:var(--gold-light);line-height:1.7;margin-bottom:28px}
-.article h2{font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,30px);color:var(--gold);margin:52px 0 20px;line-height:1.3}
-.article h3{font-family:'Playfair Display',serif;font-size:clamp(18px,2.5vw,23px);color:var(--gold-light);margin:40px 0 16px;line-height:1.35}
-.article strong{color:var(--white)}
-.article em{color:var(--gold-light)}
-.article ul,.article ol{margin:16px 0 24px 20px;font-size:15px;color:rgba(245,240,232,.88);line-height:2}
-.section-divider{width:60px;height:2px;background:var(--gold);margin:48px auto;opacity:.4}
-.back-link{display:inline-flex;align-items:center;gap:8px;color:var(--gold);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:color .3s;margin-bottom:8px}
-.back-link:hover{color:var(--gold-light)}
-.tradition-card{background:var(--dark2);border:1px solid rgba(201,168,76,.1);border-radius:var(--radius);padding:28px 24px;margin:20px 0 32px}
-.tradition-card .badge{display:inline-block;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:12px}
-.badge-keep{background:rgba(76,175,80,.15);color:#81c784}
-.badge-depends{background:rgba(255,183,77,.15);color:#ffb74d}
-.badge-skip{background:rgba(239,83,80,.15);color:#ef5350}
-.tradition-card p{font-size:14.5px;color:rgba(245,240,232,.8);margin-bottom:12px;line-height:1.75}
-.tradition-card p:last-child{margin-bottom:0}
-.cta-box{background:var(--dark2);border:1px solid rgba(201,168,76,.15);border-radius:var(--radius);padding:44px 36px;text-align:center;margin-top:56px}
-.cta-box h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--gold);margin-bottom:16px}
-.cta-box p{font-size:15px;color:rgba(245,240,232,.8);margin-bottom:12px;max-width:560px;margin-left:auto;margin-right:auto}
-.cta-box p:last-of-type{margin-bottom:28px}
+.blog-content{max-width:760px;margin:0 auto;padding:64px 24px 80px}
+.blog-content h3{font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,26px);color:var(--gold);margin:48px 0 16px;line-height:1.3}
+.blog-content h3:first-child{margin-top:0}
+.blog-content p{font-size:15px;color:rgba(245,240,232,.85);margin-bottom:18px;line-height:1.8}
+.blog-content ul{list-style:none;margin:0 0 24px 0;padding:0}
+.blog-content ul li{position:relative;padding-left:24px;font-size:15px;color:rgba(245,240,232,.85);margin-bottom:10px;line-height:1.7}
+.blog-content ul li::before{content:'✓';position:absolute;left:0;color:var(--gold);font-weight:700}
+.blog-content .lead{font-family:'Playfair Display',serif;font-size:19px;font-style:italic;color:var(--gold-light);line-height:1.6;margin-bottom:28px;border-left:3px solid var(--gold);padding-left:20px}
+.blog-content strong{color:var(--gold-light);font-weight:600}
+.blog-content .tip-box{background:var(--dark2);border:1px solid rgba(201,168,76,.15);border-radius:var(--radius);padding:24px 28px;margin:28px 0}
+.blog-content .tip-box p{margin-bottom:0}
+.blog-content .tip-box strong{color:var(--gold)}
+.blog-content .quote-block{background:var(--dark2);border-left:3px solid var(--gold);padding:24px 28px;margin:28px 0;border-radius:0 var(--radius) var(--radius) 0}
+.blog-content .quote-block p{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:var(--gold-light);margin-bottom:0}
+
+.blog-back{display:inline-flex;align-items:center;gap:8px;color:var(--gold);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.5px;transition:all .3s;margin-top:48px;border:1px solid var(--gold);padding:12px 28px;border-radius:var(--radius)}
+.blog-back:hover{background:var(--gold);color:var(--black)}
+
+.blog-cta{background:var(--dark2);border:1px solid rgba(201,168,76,.15);border-radius:var(--radius);padding:48px 36px;text-align:center;margin-top:56px}
+.blog-cta h4{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);margin-bottom:12px}
+.blog-cta p{font-size:15px;color:rgba(245,240,232,.7);margin-bottom:24px;max-width:500px;margin-left:auto;margin-right:auto}
 .cta-btn{display:inline-block;padding:16px 48px;background:var(--gold);color:var(--black);text-decoration:none;font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border-radius:var(--radius);transition:all .3s}
 .cta-btn:hover{background:var(--gold-light)}
-.signature{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);margin-top:28px}
-.signature span{font-size:13px;color:var(--gray);font-family:'Inter',sans-serif;font-style:normal;display:block;margin-top:4px}
+
 footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:48px 24px 28px}
 .footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-bottom:32px}
 .footer-col h4{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold);margin-bottom:16px}
@@ -76,16 +64,17 @@ footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:
 .footer-col p{font-size:13px;color:var(--gray);line-height:1.6}
 .footer-bottom{max-width:1100px;margin:0 auto;padding-top:20px;border-top:1px solid rgba(201,168,76,.08);text-align:center;font-size:12px;color:var(--gray)}
 .footer-bottom a{color:var(--gold);text-decoration:none}
+
 @media(max-width:768px){
 .nav-inner{height:60px;padding:0 16px}
 .nav-logo img{height:44px}
 .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(10,10,10,.98);padding:20px 28px;gap:16px;border-bottom:1px solid rgba(201,168,76,.12)}
 .nav-links.open{display:flex}
 .hamburger{display:flex}
-.hero{margin-top:60px;height:clamp(280px,55vw,400px)}
-.hero-overlay{padding:24px 16px 32px}
-.article{padding:36px 16px 60px}
-.cta-box{padding:32px 20px}
+.blog-hero{margin-top:60px;height:clamp(240px,60vw,360px)}
+.blog-hero-overlay{padding:32px 20px}
+.blog-content{padding:40px 18px 60px}
+.blog-cta{padding:32px 20px}
 .footer-inner{grid-template-columns:1fr;gap:28px;text-align:center}
 }
 </style>
@@ -94,126 +83,115 @@ footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:
 
 <nav>
 <div class="nav-inner">
-<a href="../index.html" class="nav-logo"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/3gkqn7zblpzr78awoals3nee5oq4ccghx0e47e93kga2rv2himusg0bfj4dym2zc99wwl1zpncuflr3r_chat.png" alt="DJ & starejší & moderátor"></a>
+<a href="index.html" class="nav-logo"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/3gkqn7zblpzr78awoals3nee5oq4ccghx0e47e93kga2rv2himusg0bfj4dym2zc99wwl1zpncuflr3r_chat.png" alt="DJ & starejší & moderátor – Hudba · Slovo · Emócia"></a>
 <ul class="nav-links" id="navLinks">
-<li><a href="../index.html#about">O mne</a></li>
-<li><a href="../index.html#services">Služby</a></li>
-<li><a href="../index.html#gallery">Galéria</a></li>
-<li><a href="../index.html#videos">Videá</a></li>
-<li><a href="../index.html#reviews">Referencie</a></li>
-<li><a href="../index.html#pricing">Cenník</a></li>
-<li><a href="../index.html#faq">FAQ</a></li>
-<li><a href="../index.html#blog">Blog</a></li>
-<li><a href="../index.html#contact">Kontakt</a></li>
+<li><a href="index.html#about">O mne</a></li>
+<li><a href="index.html#services">Služby</a></li>
+<li><a href="index.html#gallery">Galéria</a></li>
+<li><a href="index.html#videos">Videá</a></li>
+<li><a href="index.html#reviews">Referencie</a></li>
+<li><a href="index.html#pricing">Cenník</a></li>
+<li><a href="index.html#faq">FAQ</a></li>
+<li><a href="index.html#blog">Blog</a></li>
+<li><a href="index.html#contact">Kontakt</a></li>
 </ul>
 <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
 </div>
 </nav>
 
-<section class="hero">
-<div class="hero-overlay">
-<div class="hero-text">
-<div class="hero-tag">Tradície</div>
-<h1>Slovenské svadobné tradície — ktoré zachovať a ktoré pokojne vynechať</h1>
-<div class="hero-meta"><a href="../index.html">Ľuboš Košťál</a> · DJ & Starejší & Moderátor</div>
+<div class="blog-hero">
+<img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/4e6cureaq9qcifrd7g1vn11yf5ln6kqwof3kabm2t1qlpo4vr5a17ewl1rzv6sinf0hd30ywmiy32etv_chat.jpg" alt="Starejší Ľuboš Košťál v tradičnom kroji víta svadobných hostí">
+<div class="blog-hero-overlay">
+<div class="blog-hero-tag">Tradície</div>
+<h1 class="blog-hero-title">Slovenské svadobné tradície – čo zachovať a čo zmeniť</h1>
+<p class="blog-hero-sub">Odobierka, čepčenie, polievka. Ktoré tradície majú zmysel aj dnes a ako ich podať moderne a s citom.</p>
 </div>
 </div>
-</section>
 
-<article class="article">
-<a href="../index.html#blog" class="back-link">← Späť na blog</a>
+<article class="blog-content">
 
-<p class="lead">Čepčenie, redový tanec, krájanie torty, hádzanie kytice — čo z toho má ešte zmysel a čo už len zdržiava?</p>
+<p class="lead">Slovenské svadobné tradície sú krásne. Mnohé z nich pretrvávajú stáročia a nesú v sebe hlboký význam. Zároveň však žijeme v inej dobe a nie všetko, čo fungovalo pred tridsiatimi rokmi, funguje rovnako dobre dnes.</p>
 
-<p>Slovenské svadobné tradície sú krásne. Mnohé z nich majú hlboký symbolický význam a dokážu vytvoriť nezabudnuteľné momenty. Ale nie každá tradícia sa hodí na každú svadbu. A niektoré, úprimne povedané, už dávno stratili svoj pôvodný zmysel.</p>
+<p>Za roky práce ako svadobný starejší som si vytvoril vlastný prístup k tradíciám. Zachovávam to pekné a hodnotné z minulosti, ale upravujem to do prirodzenej, modernej a zábavnej podoby. V tomto článku sa s vami podelím o skúsenosti s najčastejšími slovenskými svadobnými tradíciami.</p>
 
-<p>Za vyše 25 rokov som odmoderoval stovky svadieb po celom Slovensku. Videl som tradície, ktoré dojali celú sálu, aj také, pri ktorých sa hostia nudili alebo cítili trápne. V tomto článku vám poviem, ktoré tradície stoja za to a ako ich urobiť moderne a so vkusom.</p>
+<h3>Odobierka nevesty — najemotívnejší okamih dňa</h3>
 
-<div class="section-divider"></div>
+<p>Odobierka je pre mňa jedným z najkrajších momentov celej svadby. Je to chvíľa, keď sa nevesta lúči so svojou rodinou a odchádza do nového života. Ak je vedená s citom a úctou, dokáže vyčariť slzy v očiach celej rodiny.</p>
 
-<h2>Tradície, ktoré odporúčam zachovať</h2>
+<p>Stretol som sa však aj s odobierkami, ktoré boli zbytočne dlhé, patetické alebo naopak odfláknuté. Kľúčom je nájsť správnu mieru. Odobierka by mala byť úprimná, osobná a primerane dlhá. Nemala by trvať 45 minút, ale ani 3 minúty.</p>
 
-<h3>🎀 Čepčenie nevesty</h3>
-<div class="tradition-card"><span class="badge badge-keep">Zachovať</span>
-<p>Jeden z najemotívnejších momentov celej svadby. Keď sa robí správne — s citom, vhodnou hudbou a bez zbytočného naťahovania — dokáže rozplakať celú sálu. Kľúčové je načasovanie a výber piesní.</p>
-<p><strong>Tip:</strong> Čepčenie by nemalo trvať dlhšie ako 20–25 minút. Dlhšie trvanie ubíja emóciu. Menej je viac.</p>
+<div class="tip-box">
+<p><strong>Moje odporúčanie:</strong> Pripravte si odobierku spoločne so starejším. Povedzte mu, aký máte vzťah s rodičmi, čo pre vás znamenajú, čo by ste im chceli povedať. Na základe toho pripraví odobierku, ktorá bude skutočne vaša — nie univerzálna šablóna, ktorú počujete na každej svadbe.</p>
 </div>
 
-<h3>💃 Redový tanec</h3>
-<div class="tradition-card"><span class="badge badge-keep">Zachovať</span>
-<p>Redový tanec je tradícia, ktorá funguje vždy — ak je dobre zorganizovaná. Hostia sa zabavia, nevesta a ženích si zatancujú s každým a zároveň je to príležitosť na osobné blahoželanie.</p>
-<p><strong>Tip:</strong> Dôležité je tempo. Starejší musí udržiavať plynulý tok hostí, aby sa netvorili rady a nikto nečakal príliš dlho.</p>
+<h3>Poďakovanie rodičom — nie povinný bod, ale skutočný prejav vďaky</h3>
+
+<p>Poďakovanie rodičom úzko súvisí s odobierkou, ale má svoje vlastné miesto. Často sa zaraďuje aj počas svadobnej hostiny. Je to chvíľa, keď mladomanželia poďakujú rodičom za všetko, čo pre nich urobili.</p>
+
+<p>Veľký dôraz kladiem na to, aby poďakovanie nebolo len formálnym bodom programu. Rodičia si zaslúžia úprimné slová. Niekedy stačí pár viet, ktoré vychádzajú zo srdca, a celá sála stíchne.</p>
+
+<p>Ak mladomanželia chcú, môžu rodičom poďakovať aj osobne — vlastnými slovami, listom alebo darčekom. Starejší im v tom môže pomôcť a vytvoriť pre tento okamih dôstojný priestor.</p>
+
+<h3>Svadobná polievka — tradícia, ktorá baví</h3>
+
+<p>Solenie polievky je klasika, ktorá funguje dodnes. Ženích dostane preslanú polievku a musí ju zjesť — symbolicky sa tak učí znášať aj to, čo nie je v živote vždy sladké.</p>
+
+<p>Táto tradícia je jednoduchá, zábavná a krátka. Nevyžaduje veľkú prípravu a hostia ju vždy ocenia. Dôležité je neprehať to s množstvom soli a zachovať to v humornej rovine.</p>
+
+<h3>Čepčenie — tradícia, ktorá sa mení najviac</h3>
+
+<p>Čepčenie je asi najtradičnejší svadobný obrad. Nevesta odkladá závoj a prijíma čepiec — symbolicky sa stáva vydatou ženou. V minulosti to bol dlhý obrad s množstvom piesní a rituálov.</p>
+
+<p>Dnes sa čepčenie výrazne skracuje a modernizuje. Mnohé páry ho chcú zachovať, ale v kratšej a modernejšej podobe. A to je úplne v poriadku.</p>
+
+<p>Moje čepčenie trvá zvyčajne <strong>15–20 minút</strong> a je kombináciou tradičných prvkov s moderným podaním. Zachovávam podstatu — symbolický prechod, emóciu, spoločný moment rodiny — ale formu prispôsobujem konkrétnemu páru.</p>
+
+<p>Niektoré páry čepčenie nechcú vôbec. Aj to rešpektujem. Svadba je váš deň a vy rozhodujete, čo na ňom bude a čo nie.</p>
+
+<h3>Hádzanie kytice a podväzku</h3>
+
+<p>Hádzanie kytice je obľúbená tradícia, ktorá funguje na väčšine svadieb. Je rýchla, zábavná a fotogenická. Hádzanie podväzku je trochu kontroverznejšie — niektorým párom príde vtipné, iným nevhodné.</p>
+
+<div class="tip-box">
+<p><strong>Moje odporúčanie:</strong> Ak vám hádzanie podväzku nie je príjemné, jednoducho ho vynechajte. Existuje množstvo iných zábavných aktivít, ktoré môžu tento moment nahradiť.</p>
 </div>
 
-<h3>🥂 Prvý tanec novomanželov</h3>
-<div class="tradition-card"><span class="badge badge-keep">Zachovať</span>
-<p>Klasika, ktorá nikdy nezostarne. Nemusíte mať nacvičenú choreografiu — stačí úprimný moment vo dvojici. Ak si ale chcete niečo pripraviť, dajte mi vedieť a poradím s výberom piesne aj s načasovaním.</p>
+<h3>Svadobné súťaže a hry — áno, ale s mierou</h3>
+
+<p>Súťaže a hry sú skvelým spôsobom, ako zapojiť hostí a rozprúdiť zábavu. Ale musia byť vybrané s citom. Vulgárne, ponižujúce alebo príliš dlhé súťaže dokážu atmosféru skôr pokaziť ako vylepšiť.</p>
+
+<p>Dobré svadobné súťaže by mali byť:</p>
+
+<ul>
+<li>Zábavné pre účastníkov aj divákov</li>
+<li>Primerané veku a zloženiu hostí</li>
+<li>Krátke a dynamické — maximálne 10–15 minút</li>
+<li>Zapájajúce rôzne generácie</li>
+</ul>
+
+<p>Súťaže pripravujem vždy na mieru konkrétnej svadbe. Iné hry fungujú na svadbe s 50 hosťami a iné na svadbe s 200 hosťami. Iné pre mladšiu spoločnosť a iné pre rodinnú svadbu s deťmi a starými rodičmi.</p>
+
+<h3>Prvý tanec — moment, ktorý si zaslúži pozornosť</h3>
+
+<p>Prvý tanec mladomanželov je jedným z najfotografovanejších momentov svadby. Ak k nemu pridáte plazivý dym a správne osvetlenie, vznikne rozprávkový okamih, na ktorý budete spomínať celý život.</p>
+
+<p>Nemusíte byť profesionálni tanečníci. Stačí vybrať si pesničku, ktorá pre vás niečo znamená, a užiť si ten moment spolu. Ak chcete, môžete si pred svadbou nacvičiť choreografiu — ale nie je to nutné. Autentickosť je vždy krajšia ako dokonalosť.</p>
+
+<h3>Ktoré tradície zachovať a ktoré zmeniť?</h3>
+
+<p>Na túto otázku neexistuje univerzálna odpoveď. Záleží na vás, vašej rodine a vašich hodnotách. Moje odporúčanie je jednoduché:</p>
+
+<div class="quote-block">
+<p>Zachovajte tradície, ktoré pre vás majú význam a ktoré vás tešia. Upravte tie, ktoré sa vám páčia v podstate, ale nie vo forme. A pokojne vynechajte tie, ktoré vám nič nehovoria. Svadba je váš deň. Tradície by mali slúžiť vám, nie naopak.</p>
 </div>
 
-<h3>🍰 Krájanie svadobnej torty</h3>
-<div class="tradition-card"><span class="badge badge-keep">Zachovať</span>
-<p>Krátky, milý moment. Trvá dve minúty, fotograf zachytí pekný záber a hostia sa tešia na dezert. Nie je dôvod to vynechávať.</p>
+<div class="blog-cta">
+<h4>Chcete tradície podané moderne a s citom?</h4>
+<p>Rád s vami prejdem program svadby a poradím, ktoré tradície zachovať a ako ich prispôsobiť práve vám.</p>
+<a href="index.html#contact" class="cta-btn">Nezáväzne sa opýtajte</a>
 </div>
 
-<h2>Tradície, ktoré záležia od situácie</h2>
-
-<h3>💐 Hádzanie svadobnej kytice</h3>
-<div class="tradition-card"><span class="badge badge-depends">Podľa situácie</span>
-<p>Funguje skvele, ak je na svadbe dosť slobodných žien, ktoré sa chcú zabaviť. Ak ich je málo alebo sú skôr introvertné, môže to byť trápne. Alternatíva: nevesta kyticu jednoducho daruje niekomu, komu chce.</p>
-</div>
-
-<h3>🎭 Únos nevesty</h3>
-<div class="tradition-card"><span class="badge badge-depends">Podľa situácie</span>
-<p>Na niektorých svadbách to funguje ako zábavný moment — ak je to krátke a vtipné. Problém nastáva, keď sa to naťahuje, ženích musí plniť úlohy a celá sála čaká. Ak sa rozhodnete pre únos, dohodnite si vopred pravidlá a časový limit.</p>
-</div>
-
-<h3>🪵 Pílenie dreva / spoločné úlohy</h3>
-<div class="tradition-card"><span class="badge badge-depends">Podľa situácie</span>
-<p>Symbolické úlohy pre novomanželov (pílenie dreva, spoločné jedenie polievky) môžu byť milé, ak sú krátke. Problém je, keď sa z nich stane dlhý program, ktorý zdržiava tanec a zábavu.</p>
-</div>
-
-<h2>Tradície, ktoré pokojne vynechajte</h2>
-
-<h3>🚫 Vulgárne hry a úlohy</h3>
-<div class="tradition-card"><span class="badge badge-skip">Vynechať</span>
-<p>Hry s dvojzmyselnými úlohami, vyzliekaním alebo trápnymi situáciami. Možno boli vtipné pred 20 rokmi, dnes väčšinu hostí skôr odrádzajú. Ak chcete zábavu, existujú desiatky elegantných alternatív.</p>
-</div>
-
-<h3>🚫 Nekonečné príhovory</h3>
-<div class="tradition-card"><span class="badge badge-skip">Skrátiť alebo vynechať</span>
-<p>Jeden-dva krátke príhovory sú krásne. Päť dlhých monológov po sebe zabije atmosféru. Ak chcete dať priestor viacerým ľuďom, rozložte príhovory počas celého večera, nie naraz.</p>
-</div>
-
-<h3>🚫 Tradície, ktorým nikto nerozumie</h3>
-<div class="tradition-card"><span class="badge badge-skip">Vynechať</span>
-<p>Ak tradícia vyžaduje dlhé vysvetľovanie a hostia sa na seba pozerajú s otáznikom, nemá zmysel ju robiť len preto, že „sa to tak robí". Svadba má byť pre vás a vašich hostí, nie pre tradíciu samotnú.</p>
-</div>
-
-<h2>Ako sa rozhodnúť?</h2>
-
-<p>Pri každej tradícii si položte tri otázky:</p>
-
-<ol>
-<li><strong>Chceme to my obaja?</strong> — Ak áno, robíme to. Ak len jeden z vás alebo len rodičia, zamyslite sa.</li>
-<li><strong>Budú sa naši hostia baviť?</strong> — Tradícia by mala byť zážitok pre všetkých, nie len pre pár ľudí.</li>
-<li><strong>Koľko času to zaberie?</strong> — Každá minúta venovaná tradícii je minúta, ktorú nestrávite tancom a zábavou.</li>
-</ol>
-
-<p>Moje pravidlo: ak tradícia trvá dlhšie ako 20 minút a nezapája väčšinu hostí, zvážte, či ju naozaj potrebujete. Najlepšie svadby sú tie, kde je program plynulý a hostia sa celý večer bavia — nie čakajú.</p>
-
-<h2>Záver</h2>
-
-<p>Tradície sú krásna súčasť svadby, ale nie sú povinné. Vyberte si tie, ktoré vám niečo znamenajú, a urobte ich po svojom. Dobrý starejší vám pomôže nájsť správnu mieru — zachová to, čo má zmysel, a elegantne vynechá to, čo by svadbu len zdržiavalo.</p>
-
-<p><strong>Vaša svadba, vaše pravidlá. Tradície sú tu pre vás — nie vy pre ne.</strong></p>
-
-<div class="cta-box">
-<h3>Neviete, ktoré tradície zahrnúť do programu?</h3>
-<p>Rád sa s vami stretnem a spoločne pripravíme program na mieru — s tradíciami, ktoré vám sedia, v správnom poradí a načasovaní.</p>
-<p>Každú svadbu riešim individuálne, pretože žiadne dve svadby nie sú rovnaké.</p>
-<a href="../index.html#contact" class="cta-btn">Dohodnime si stretnutie</a>
-<div class="signature">Ľuboš Košťál<span>Svadobný DJ · Moderátor · Starejší</span></div>
-</div>
+<a href="index.html#blog" class="blog-back">← Späť na blog</a>
 
 </article>
 
@@ -221,13 +199,15 @@ footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:
 <div class="footer-inner">
 <div class="footer-col">
 <h4>Navigácia</h4>
-<a href="../index.html#about">O mne</a>
-<a href="../index.html#services">Služby</a>
-<a href="../index.html#gallery">Galéria</a>
-<a href="../index.html#reviews">Referencie</a>
-<a href="../index.html#pricing">Cenník</a>
-<a href="../index.html#blog">Blog</a>
-<a href="../index.html#contact">Kontakt</a>
+<a href="index.html#about">O mne</a>
+<a href="index.html#services">Služby</a>
+<a href="index.html#gallery">Galéria</a>
+<a href="index.html#videos">Videá</a>
+<a href="index.html#reviews">Referencie</a>
+<a href="index.html#pricing">Cenník</a>
+<a href="index.html#faq">FAQ</a>
+<a href="index.html#blog">Blog</a>
+<a href="index.html#contact">Kontakt</a>
 </div>
 <div class="footer-col">
 <h4>Kontakt</h4>
@@ -254,6 +234,5 @@ const navLinks=document.getElementById('navLinks');
 hamburger.addEventListener('click',()=>navLinks.classList.toggle('open'));
 navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
 </script>
-
 </body>
 </html>
