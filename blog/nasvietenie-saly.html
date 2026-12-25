@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nasvietenie sály – ako svetlo mení atmosféru svadby | DJ & Starejší Ľuboš Košťál</title>
+<meta name="description" content="Prečo je ambientné osvetlenie rovnako dôležité ako výzdoba. Ukážky efektov a tipy na spoluprácu s DJ-om.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#c9a84c;--gold-light:#e2c97e;--gold-dark:#a8872e;--black:#0a0a0a;--dark:#111;--dark2:#1a1a1a;--dark3:#222;--white:#f5f0e8;--gray:#999;--radius:8px}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;line-height:1.7}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,10,10,0.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,168,76,0.12)}
+.nav-inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:72px}
+.nav-logo{display:flex;align-items:center;height:100%;flex-shrink:0;text-decoration:none}
+.nav-logo img{height:56px;width:auto;display:block}
+.nav-links{display:flex;gap:22px;list-style:none;flex-wrap:wrap;align-items:center}
+.nav-links a{color:var(--white);text-decoration:none;font-size:12.5px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;transition:color .3s;position:relative;white-space:nowrap}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:28px;height:2px;background:var(--gold);transition:all .3s}
+
+.blog-hero{margin-top:72px;position:relative;width:100%;aspect-ratio:21/9;overflow:hidden;max-height:520px}
+.blog-hero img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
+.blog-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.85) 0%,rgba(10,10,10,0.3) 50%,rgba(10,10,10,0.1) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:48px 32px}
+.blog-hero-tag{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:12px;font-weight:600}
+.blog-hero-title{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,48px);color:var(--white);max-width:800px;line-height:1.2;margin-bottom:12px}
+.blog-hero-sub{font-size:15px;color:rgba(245,240,232,.7);max-width:640px;line-height:1.6}
+
+.blog-content{max-width:760px;margin:0 auto;padding:64px 24px 80px}
+.blog-content h3{font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,26px);color:var(--gold);margin:48px 0 16px;line-height:1.3}
+.blog-content h3:first-child{margin-top:0}
+.blog-content p{font-size:15px;color:rgba(245,240,232,.85);margin-bottom:18px;line-height:1.8}
+.blog-content ul{list-style:none;margin:0 0 24px 0;padding:0}
+.blog-content ul li{position:relative;padding-left:24px;font-size:15px;color:rgba(245,240,232,.85);margin-bottom:10px;line-height:1.7}
+.blog-content ul li::before{content:'✓';position:absolute;left:0;color:var(--gold);font-weight:700}
+.blog-content .lead{font-family:'Playfair Display',serif;font-size:19px;font-style:italic;color:var(--gold-light);line-height:1.6;margin-bottom:28px;border-left:3px solid var(--gold);padding-left:20px}
+.blog-content strong{color:var(--gold-light);font-weight:600}
+.blog-content .tip-box{background:var(--dark2);border:1px solid rgba(201,168,76,.15);border-radius:var(--radius);padding:24px 28px;margin:28px 0}
+.blog-content .tip-box p{margin-bottom:0}
+.blog-content .tip-box strong{color:var(--gold)}
+
+.blog-back{display:inline-flex;align-items:center;gap:8px;color:var(--gold);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.5px;transition:all .3s;margin-top:48px;border:1px solid var(--gold);padding:12px 28px;border-radius:var(--radius)}
+.blog-back:hover{background:var(--gold);color:var(--black)}
+
+.blog-cta{background:var(--dark2);border:1px solid rgba(201,168,76,.15);border-radius:var(--radius);padding:48px 36px;text-align:center;margin-top:56px}
+.blog-cta h4{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);margin-bottom:12px}
+.blog-cta p{font-size:15px;color:rgba(245,240,232,.7);margin-bottom:24px;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-btn{display:inline-block;padding:16px 48px;background:var(--gold);color:var(--black);text-decoration:none;font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border-radius:var(--radius);transition:all .3s}
+.cta-btn:hover{background:var(--gold-light)}
+
+footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:48px 24px 28px}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-bottom:32px}
+.footer-col h4{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold);margin-bottom:16px}
+.footer-col a{display:block;color:var(--gray);text-decoration:none;font-size:13px;margin-bottom:8px;transition:color .3s}
+.footer-col a:hover{color:var(--gold)}
+.footer-col p{font-size:13px;color:var(--gray);line-height:1.6}
+.footer-bottom{max-width:1100px;margin:0 auto;padding-top:20px;border-top:1px solid rgba(201,168,76,.08);text-align:center;font-size:12px;color:var(--gray)}
+.footer-bottom a{color:var(--gold);text-decoration:none}
+
+@media(max-width:768px){
+.nav-inner{height:60px;padding:0 16px}
+.nav-logo img{height:44px}
+.nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(10,10,10,.98);padding:20px 28px;gap:16px;border-bottom:1px solid rgba(201,168,76,.12)}
+.nav-links.open{display:flex}
+.hamburger{display:flex}
+.blog-hero{margin-top:60px;aspect-ratio:16/9}
+.blog-hero-overlay{padding:28px 20px}
+.blog-content{padding:40px 18px 60px}
+.blog-cta{padding:32px 20px}
+.footer-inner{grid-template-columns:1fr;gap:28px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="nav-inner">
+<a href="index.html" class="nav-logo"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/3gkqn7zblpzr78awoals3nee5oq4ccghx0e47e93kga2rv2himusg0bfj4dym2zc99wwl1zpncuflr3r_chat.png" alt="DJ & starejší & moderátor – Hudba · Slovo · Emócia"></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="index.html#about">O mne</a></li>
+<li><a href="index.html#services">Služby</a></li>
+<li><a href="index.html#gallery">Galéria</a></li>
+<li><a href="index.html#videos">Videá</a></li>
+<li><a href="index.html#reviews">Referencie</a></li>
+<li><a href="index.html#pricing">Cenník</a></li>
+<li><a href="index.html#faq">FAQ</a></li>
+<li><a href="index.html#blog">Blog</a></li>
+<li><a href="index.html#contact">Kontakt</a></li>
+</ul>
+<button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</div>
+</nav>
+
+<div class="blog-hero">
+<img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/r64lhtk6tcc4pbfgll1n44jg8fdjqtw9c34qxuu3wjvw4x0la1ntceael4f184q0t1cp1fgy3vmd3xu4_chat.jpg" alt="Ambientné nasvietenie svadobnej sály">
+<div class="blog-hero-overlay">
+<div class="blog-hero-tag">Technika</div>
+<h1 class="blog-hero-title">Nasvietenie sály – ako svetlo mení atmosféru svadby</h1>
+<p class="blog-hero-sub">Prečo je ambientné osvetlenie rovnako dôležité ako výzdoba. Ukážky efektov a tipy na spoluprácu s DJ-om.</p>
+</div>
+</div>
+
+<article class="blog-content">
+
+<p class="lead">Keď sa povie „svadobná výzdoba", väčšina ľudí si predstaví kvety, stuhy, sviečky a farebné obrusy. Na osvetlenie sa často zabúda. Pritom práve svetlo dokáže úplne zmeniť charakter priestoru a vytvoriť atmosféru, ktorú žiadna výzdoba sama o sebe nedosiahne.</p>
+
+<p>Za roky práce som nasvecoval desiatky svadobných sál — od historických kaštieľov po moderné hotelové priestory. V tomto článku vám ukážem, aké možnosti osvetlenie ponúka a ako ho využiť na maximum.</p>
+
+<h3>Prečo je osvetlenie také dôležité</h3>
+
+<p>Svetlo ovplyvňuje naše emócie viac, ako si uvedomujeme. Teplé, tlmené svetlo vytvára pocit intimity a romantiky. Farebné osvetlenie dodáva priestoru energiu a dynamiku. Správne nasvietenie dokáže:</p>
+
+<ul>
+<li>Opticky zväčšiť alebo zmenšiť priestor</li>
+<li>Zvýrazniť výzdobu a architektonické prvky</li>
+<li>Vytvoriť rôznu atmosféru pre rôzne časti programu</li>
+<li>Dodať fotografiám a videám profesionálny vzhľad</li>
+<li>Zakryť menej atraktívne časti priestoru</li>
+</ul>
+
+<p>Mnohé svadobné sály majú štandardné stropné osvetlenie, ktoré je funkčné, ale atmosféru nevytvára. Práve tu prichádza na rad ambientné LED osvetlenie.</p>
+
+<h3>Ambientné LED osvetlenie — základ svadobnej atmosféry</h3>
+
+<p>Ambientné osvetlenie znamená farebné nasvietenie stien, stropu, stĺpov alebo iných plôch v sále. Používam na to profesionálne LED reflektory, ktoré dokážu vytvoriť prakticky akúkoľvek farbu.</p>
+
+<p>Farby osvetlenia prispôsobujem výzdobe a celkovej farebnej schéme svadby. Ak máte svadbu v ružovo-zlatých tónoch, nasvietim sálu teplým ružovým a jemne zlatým svetlom. Ak preferujete elegantný minimalizmus, zvolím jemné biele alebo šampanské tóny.</p>
+
+<p>Počas svadby sa osvetlenie mení podľa programu:</p>
+
+<ul>
+<li><strong>Počas večere</strong> — teplé, tlmené tóny, ktoré vytvárajú príjemnú atmosféru pri stolovaní</li>
+<li><strong>Počas prvého tanca</strong> — romantické osvetlenie s dôrazom na tanečný parket</li>
+<li><strong>Počas zábavy</strong> — dynamickejšie farby, ktoré dodávajú energiu</li>
+<li><strong>Počas poďakovania rodičom</strong> — jemné, dôstojné osvetlenie</li>
+</ul>
+
+<p>Táto schopnosť meniť atmosféru počas večera je jednou z najväčších výhod profesionálneho osvetlenia.</p>
+
+<h3>Hazer — neviditeľný, ale zásadný</h3>
+
+<p>Hazer je zariadenie, ktoré vytvára jemný, takmer neviditeľný opar vo vzduchu. Voľným okom ho prakticky nevidíte, ale vďaka nemu krásne vyniknú svetelné lúče a celá sála získa „filmový" vzhľad.</p>
+
+<p>Hazer je základ pre akékoľvek svetelné efekty. Bez neho sú svetelné lúče prakticky neviditeľné. S ním sa celý priestor premení.</p>
+
+<div class="tip-box">
+<p><strong>Častá otázka:</strong> Nie je to rušivé? Nespustí to požiarny alarm? Profesionálny hazer vytvára tak jemný opar, že ho hostia nevnímajú. Nedráždi oči ani dýchacie cesty. Čo sa týka požiarnych alarmov — pred každou akciou si overujem typ detektorov v sále a v prípade potreby konzultujem riešenie s prevádzkovateľom.</p>
+</div>
+
+<h3>Plazivý dym — rozprávkový efekt na prvý tanec</h3>
+
+<p>Plazivý dym je jeden z najkrajších svadobných efektov. Na rozdiel od bežného dymu sa drží pri zemi a vytvára ilúziu tanca v oblakoch. Je to efekt, ktorý hostia vždy ocenia a ktorý vytvára nádherné zábery na fotografiách aj videách.</p>
+
+<p>Plazivý dym sa najčastejšie používa počas:</p>
+
+<ul>
+<li>Prvého tanca mladomanželov</li>
+<li>Krájania svadobnej torty</li>
+<li>Špeciálnych momentov programu</li>
+</ul>
+
+<p>Efekt trvá zvyčajne 2–3 minúty a potom sa dym sám rozplynie. Nezanecháva žiadne stopy, nepáchne a neznečisťuje priestor.</p>
+
+<p>Dôležité je správne načasovanie. Dym musí byť pripravený presne v momente, keď začne hrať hudba. Preto je výhodou, keď DJ a technik sú tá istá osoba — koordinácia je okamžitá.</p>
+
+<h3>Ako spolupracovať s DJ-om na osvetlení</h3>
+
+<p>Ak plánujete využiť ambientné osvetlenie na svadbe, tu je niekoľko praktických tipov:</p>
+
+<p><strong>Komunikujte farby vopred.</strong> Pošlite DJ-ovi fotky výzdoby, farebnej schémy a priestoru. Čím viac informácií má, tým lepšie dokáže osvetlenie prispôsobiť.</p>
+
+<p><strong>Dohodnite sa na atmosfére pre rôzne časti programu.</strong> Chcete počas večere teplé, romantické svetlo? Počas zábavy dynamické farby? Počas prvého tanca len bodové svetlo na tanečný parket? Všetko sa dá nastaviť, ale treba o tom hovoriť vopred.</p>
+
+<p><strong>Zvážte aj osvetlenie exteriéru.</strong> Ak máte časť programu vonku — napríklad príchod hostí, kokteil alebo obrad — aj vonkajší priestor sa dá efektne nasvieti.</p>
+
+<p><strong>Nechajte DJ-a vidieť priestor vopred.</strong> Ideálne je, ak DJ vidí sálu pred svadbou — osobne alebo aspoň na fotkách. Každý priestor je iný a vyžaduje iný prístup k rozmiestneniu svetiel.</p>
+
+<h3>Osvetlenie nie je luxus — je to investícia do atmosféry</h3>
+
+<p>Mnohé páry považujú profesionálne osvetlenie za zbytočný luxus. Podľa mojich skúseností je to však jedna z najlepších investícií do svadobnej atmosféry. Rozdiel medzi sálou so štandardným stropným svetlom a sálou s profesionálnym ambientným osvetlením je obrovský.</p>
+
+<p>A čo je najdôležitejšie — osvetlenie vidíte nielen vy, ale aj na každej fotografii a každom videu z vašej svadby. Je to investícia, ktorá sa vám bude vracať zakaždým, keď si otvoríte svadobný album.</p>
+
+<div class="blog-cta">
+<h4>Chcete vedieť viac o nasvietení vašej sály?</h4>
+<p>Rád vám poradím s osvetlením a špeciálnymi efektmi na vašu svadbu.</p>
+<a href="index.html#contact" class="cta-btn">Nezáväzne sa opýtajte</a>
+</div>
+
+<a href="index.html#blog" class="blog-back">← Späť na blog</a>
+
+</article>
+
+<footer>
+<div class="footer-inner">
+<div class="footer-col">
+<h4>Navigácia</h4>
+<a href="index.html#about">O mne</a>
+<a href="index.html#services">Služby</a>
+<a href="index.html#gallery">Galéria</a>
+<a href="index.html#videos">Videá</a>
+<a href="index.html#reviews">Referencie</a>
+<a href="index.html#pricing">Cenník</a>
+<a href="index.html#faq">FAQ</a>
+<a href="index.html#blog">Blog</a>
+<a href="index.html#contact">Kontakt</a>
+</div>
+<div class="footer-col">
+<h4>Kontakt</h4>
+<p>
+<a href="tel:+421915799524" style="color:var(--gray)">+421 915 799 524</a><br>
+<a href="mailto:luboskostalsk@gmail.com" style="color:var(--gray)">luboskostalsk@gmail.com</a><br><br>
+Celé Slovensko, Morava<br>a zahraničie podľa dohody
+</p>
+</div>
+<div class="footer-col">
+<h4>Sledujte ma</h4>
+<a href="https://www.facebook.com/profile.php?id=100063453039827&sk=mentions" target="_blank">Facebook</a>
+<a href="https://www.youtube.com/@djstarejsi" target="_blank">YouTube</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 Starejší a DJ Ľuboš Košťál · <a href="https://www.djstarejsi.sk">www.djstarejsi.sk</a> · Hudba · Slovo · Emócia</p>
+</div>
+</footer>
+
+<script>
+const hamburger=document.getElementById('hamburger');
+const navLinks=document.getElementById('navLinks');
+hamburger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+</script>
+</body>
+</html>
