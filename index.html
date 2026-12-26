@@ -32,6 +32,16 @@ section{padding:100px 24px}
 .sec-line{width:60px;height:2px;background:var(--gold);margin:0 auto 16px}
 .sec-sub{text-align:center;color:var(--gray);font-size:15px;max-width:640px;margin:0 auto 48px;line-height:1.7}
 
+/* === COLLAPSIBLE SECTIONS === */
+.sec-collapsible{position:relative;overflow:hidden;transition:max-height .6s ease}
+.sec-collapsible.collapsed{max-height:var(--collapsed-h, 400px)}
+.sec-collapsible.collapsed::after{content:'';position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,transparent,var(--fade-color, #111));pointer-events:none;z-index:2}
+.sec-collapsible:not(.collapsed)::after{display:none}
+.sec-toggle{display:flex;align-items:center;justify-content:center;gap:8px;margin:28px auto 0;background:none;border:1px solid var(--gold);color:var(--gold);font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;padding:12px 32px;border-radius:var(--radius);cursor:pointer;transition:all .3s;position:relative;z-index:3}
+.sec-toggle:hover{background:var(--gold);color:var(--black)}
+.sec-toggle .arrow-icon{transition:transform .3s;font-size:16px}
+.sec-toggle.expanded .arrow-icon{transform:rotate(180deg)}
+
 /* === HERO === */
 .hero{position:relative;width:100%;display:block;overflow:hidden;padding:0;margin-top:72px;max-height:80vh}
 .hero img{display:block;width:100%;height:100%;max-height:80vh;object-fit:cover;object-position:center}
@@ -243,6 +253,7 @@ footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:
 <div class="sec-inner">
 <h3 class="sec-title">O mne</h3>
 <div class="sec-line"></div>
+<div class="sec-collapsible collapsed" data-collapsed-h="500" style="--collapsed-h:500px;--fade-color:#111">
 <div class="about-intro">
 <div class="about-photo">
 <img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/a8ikpxc097krv7t5al6qs7hv59ib5gcxs5bgwl6nk2pbds1bnvv64kwvo2dmkmm3fskp2d46bz7wwnc1_chat.jpeg" alt="Ľuboš Košťál – profilová fotka">
@@ -308,6 +319,8 @@ footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:
 </div>
 </div>
 </div>
+<button class="sec-toggle" onclick="toggleSection(this)">Zobraziť viac <span class="arrow-icon">▾</span></button>
+</div>
 </section>
 
 <!-- ========== 3. SLUŽBY ========== -->
@@ -316,6 +329,7 @@ footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:
 <h3 class="sec-title">Služby ktoré ponúkam</h3>
 <div class="sec-line"></div>
 <p class="sec-sub">Vyberte si jeden z balíkov služieb, ktorý najlepšie zodpovedá vašim predstavám o dokonalom dni.</p>
+<div class="sec-collapsible collapsed" data-collapsed-h="420" style="--collapsed-h:420px;--fade-color:#0a0a0a">
 <div class="services-grid">
 <div class="svc-card">
 <span class="svc-num">1</span>
@@ -355,6 +369,8 @@ footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:
 </div>
 </div>
 </div>
+<button class="sec-toggle" onclick="toggleSection(this)">Zobraziť všetko <span class="arrow-icon">▾</span></button>
+</div>
 </section>
 
 <!-- ========== 4. GALÉRIA ========== -->
@@ -362,6 +378,7 @@ footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:
 <div class="sec-inner">
 <h3 class="sec-title">Galéria</h3>
 <div class="sec-line"></div>
+<div class="sec-collapsible collapsed" data-collapsed-h="480" style="--collapsed-h:480px;--fade-color:#111">
 <div class="gallery-grid" id="galleryGrid">
 <div class="gallery-item" onclick="openLB(0)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/smjdblq0wrvrduqfqot0jirejwllacq76a3qiobaqvuw32bc73vxq092nnxcwpdq759timtaxx92mdqb_chat.jpg" alt="Svadba" loading="lazy"></div>
 <div class="gallery-item" onclick="openLB(1)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/0d69ufa92atxsggk1xvi5ligqqb1qssvqu5jzngazcjkdedlalei0bxopg0rngjtcvsymf7k1x3j693g_chat.jpg" alt="Svadba" loading="lazy"></div>
@@ -377,6 +394,8 @@ footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:
 <div class="gallery-item" onclick="openLB(11)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/2d5wo1j1nnmmst8nb2nassg22ifbygxuzfbhaicyfg6t6ou3nu6xwmnhx2nvgai5hrio3rbsxrqs4vhw_chat.jpg" alt="S novomanželmi" loading="lazy"></div>
 <div class="gallery-item" onclick="openLB(12)"><img src="https://cdn.everbot.ai/data/users/uk66qamxmq6t61xdvac5cozrfs2y2pxzdhu1jn811j2w394y0a3hewmskxj04ncv/uploads/aawn62z1w0234ythz8qyqcguytsd8bp1uwp3ov6rvz9gwwkcbph4tvc50v06xhgb43md30xfs0lnd3tp_chat.jpg" alt="Odobierka" loading="lazy"></div>
 </div>
+</div>
+<button class="sec-toggle" onclick="toggleSection(this)">Zobraziť všetky fotky <span class="arrow-icon">▾</span></button>
 </div>
 </section>
 
@@ -748,6 +767,7 @@ footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:
 <h3 class="sec-title">Blog</h3>
 <div class="sec-line"></div>
 <p class="sec-sub">Tipy, inšpirácie a zaujímavosti zo sveta svadieb.</p>
+<div class="sec-collapsible collapsed" data-collapsed-h="420" style="--collapsed-h:420px;--fade-color:#111">
 <div class="blog-grid">
 
 <a href="blog/ako-si-vybrat-dja-a-starejsieho-na-svadbu.html" class="blog-card">
@@ -792,6 +812,8 @@ footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:
 
 </div>
 </div>
+<button class="sec-toggle" onclick="toggleSection(this)">Zobraziť všetky články <span class="arrow-icon">▾</span></button>
+</div>
 </section>
 
 <!-- ========== 11. FOOTER ========== -->
@@ -834,6 +856,55 @@ const hamburger=document.getElementById('hamburger');
 const navLinks=document.getElementById('navLinks');
 hamburger.addEventListener('click',()=>navLinks.classList.toggle('open'));
 navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+// COLLAPSIBLE SECTIONS
+function toggleSection(btn)
+{
+  const wrapper = btn.previousElementSibling;
+  if (!wrapper || !wrapper.classList.contains('sec-collapsible')) return;
+
+  const isCollapsed = wrapper.classList.contains('collapsed');
+
+  if (isCollapsed)
+  {
+    // Expand
+    wrapper.style.maxHeight = wrapper.scrollHeight + 'px';
+    wrapper.classList.remove('collapsed');
+    btn.classList.add('expanded');
+    btn.innerHTML = 'Zobraziť menej <span class="arrow-icon">▾</span>';
+    // After transition, remove max-height so content can reflow
+    wrapper.addEventListener('transitionend', function handler()
+    {
+      wrapper.style.maxHeight = 'none';
+      wrapper.removeEventListener('transitionend', handler);
+    });
+  }
+  else
+  {
+    // Collapse — first set explicit height, then collapse
+    wrapper.style.maxHeight = wrapper.scrollHeight + 'px';
+    // Force reflow
+    wrapper.offsetHeight;
+    wrapper.style.maxHeight = wrapper.dataset.collapsedH + 'px';
+    wrapper.classList.add('collapsed');
+    btn.classList.remove('expanded');
+    // Restore original label
+    const labels = {
+      'about': 'Zobraziť viac',
+      'services': 'Zobraziť všetko',
+      'gallery': 'Zobraziť všetky fotky',
+      'blog': 'Zobraziť všetky články'
+    };
+    const sectionId = btn.closest('section').id;
+    const label = labels[sectionId] || 'Zobraziť viac';
+    btn.innerHTML = label + ' <span class="arrow-icon">▾</span>';
+    // Scroll to section top
+    setTimeout(() =>
+    {
+      btn.closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+  }
+}
 
 // LIGHTBOX
 const gImgs=[
