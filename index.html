@@ -666,31 +666,32 @@ footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:
 <div class="ci-value"><a href="https://www.djstarejsi.sk" target="_blank">www.djstarejsi.sk</a></div>
 </div>
 </div>
-<div class="contact-form">
+<form class="contact-form" action="https://formspree.io/f/xrpkrlrj" method="POST">
 <label>Vaše meno</label>
-<input type="text" placeholder="Meno a priezvisko">
+<input type="text" name="meno" placeholder="Meno a priezvisko" required>
 <label>E-mail</label>
-<input type="email" placeholder="vas@email.sk">
+<input type="email" name="email" placeholder="vas@email.sk" required>
 <label>Telefón</label>
-<input type="tel" placeholder="+421 ...">
+<input type="tel" name="telefon" placeholder="+421 ...">
 <label>Typ akcie</label>
-<select>
+<select name="typ_akcie" required>
 <option value="">Vyberte typ akcie...</option>
-<option>Svadba – DJ + starejší</option>
-<option>Svadba – iba starejší / moderátor</option>
-<option>Svadba – iba DJ</option>
-<option>Rodinná oslava</option>
-<option>Firemná akcia</option>
-<option>Iné</option>
+<option value="Svadba: DJ + Starejší">Svadba: DJ + Starejší</option>
+<option value="Svadba: Iba Starejší/Moderátor">Svadba: Iba Starejší / Moderátor</option>
+<option value="Svadba: Iba DJ">Svadba: Iba DJ</option>
+<option value="Rodinná oslava">Rodinná oslava</option>
+<option value="Firemná akcia">Firemná akcia</option>
+<option value="Súkromná Oldies Párty">Súkromná Oldies Párty</option>
+<option value="Iné">Iné</option>
 </select>
 <label>Dátum akcie</label>
-<input type="date">
+<input type="date" name="datum_akcie">
 <label>Miesto konania</label>
-<input type="text" placeholder="Mesto, hotel, reštaurácia...">
+<input type="text" name="miesto" placeholder="Mesto, hotel, reštaurácia...">
 <label>Vaša správa</label>
-<textarea placeholder="Napíšte mi vaše predstavy, otázky alebo čokoľvek, čo by ste chceli vedieť..."></textarea>
-<button type="button" class="cta-btn">Odoslať správu</button>
-</div>
+<textarea name="sprava" placeholder="Napíšte mi vaše predstavy, otázky alebo čokoľvek, čo by ste chceli vedieť..."></textarea>
+<button type="submit" class="cta-btn">Odoslať správu</button>
+</form>
 </div>
 </div>
 </section>
